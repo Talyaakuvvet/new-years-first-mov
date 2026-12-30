@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yılın ilk filmi</title>
+<meta name="description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren.">
+<meta property="og:title" content="2027'den ne istiyorsun?">
+<meta property="og:description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c4122f;--deep:#8d0a22;--pink:#ffc9d6;--paper:#fff7f3;--ink:#3a0410;--pop:#ff4f87}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--red);color:var(--paper);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:repeating-linear-gradient(90deg,#8d0a22 0,#c4122f 26px,#d5213f 40px,#a80e28 62px,#8d0a22 72px);padding-block:clamp(22px,4vw,48px) 0}
+.sign{background:var(--ink);border-radius:18px;padding:16px;box-shadow:0 14px 0 #5c0616;max-width:860px;margin:auto;position:relative}
+.bulbs{position:absolute;inset:0;border-radius:18px;border:7px dotted var(--pink);animation:b 1.6s steps(2) infinite;pointer-events:none}
+@keyframes b{50%{border-color:#fff}}
+.board{background:var(--paper);color:var(--ink);border-radius:8px;text-align:center;padding:clamp(16px,3vw,28px) 12px}
+.board h1{font-size:clamp(34px,7.4vw,52px)}
+.board p{font-weight:500;margin-top:8px}
+.floor{height:34px}
+</style>
+<header class="hero">
+  <div class="in">
+    <div class="sign"><div class="bulbs"></div>
+      <div class="board"><h1>2027'den ne istiyorsun?</h1><p>2027'de izlediğin ilk film, yılının temasını belirliyor. Dikkatli seç.</p></div>
+    </div>
+  </div>
+  <div class="floor"></div>
+</header>
+
+<style>
+main{background:var(--pink);color:var(--ink);padding-block:clamp(24px,4vw,48px) clamp(36px,5vw,64px)}
+.two{display:grid;gap:28px;align-items:start}
+#wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#wishes button{background:var(--paper);color:var(--ink);border:0;border-radius:12px;min-height:88px;padding:10px 4px;font-weight:700;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:transform .15s}
+#wishes button:hover{transform:translateY(-2px)}
+#wishes button[aria-pressed=true]{background:var(--red);color:#fff}
+svg.i{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.luck{width:100%;margin-top:8px;min-height:48px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:12px;font-weight:700}
+.tip{font-weight:700;margin-bottom:12px}.luck.show{background:var(--ink);color:#fff}@media(min-width:860px){.luck.show{display:none}}
+#ticket{scroll-margin-top:12px;filter:drop-shadow(0 10px 0 #eb9fb3)}
+.tk{background:var(--paper);border-radius:16px;overflow:hidden}
+.tk.go{animation:p .4s ease-out}
+@keyframes p{from{transform:translateY(-22px);opacity:0}}
+.top{background:var(--red);color:#fff;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;overflow:hidden}
+.top small{font-size:14px;font-weight:500}
+.top h2{font-size:clamp(30px,6vw,44px);margin-top:4px}
+.top svg.i{width:104px;height:104px;flex:none;stroke-width:1.3;color:var(--pink)}
+.mid{padding:20px 22px;display:grid;gap:14px}
+.mid h3{font-size:20px;margin-bottom:2px}
+.meta{font-weight:500}
+.az{background:var(--ink);color:#fff;border-radius:99px;padding:3px 11px;font-size:13px;white-space:nowrap;margin-left:4px}
+.fal{background:var(--pink);margin-inline:-10px;padding:14px 16px;border-radius:12px}
+.fal dl{margin:12px 0 0;display:grid;gap:10px}
+.fal dt{font-weight:700}.fal dd{margin:0}
+.cut{display:flex;align-items:center;margin-inline:-12px}
+.cut::before,.cut::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--pink);flex:none}
+.cut i{flex:1;border-top:3px dotted var(--ink);opacity:.35}
+.end{padding:12px 22px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500;font-size:14px}
+.end b{display:block;font:400 24px/1.2 Anton,Impact,sans-serif}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.act button{min-height:50px;border-radius:12px;border:0;font-weight:700;background:var(--ink);color:#fff}
+.act [hidden]{display:none}.act [hidden]+button{grid-column:1/-1}.act button+button{background:var(--paper);color:var(--ink)}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:44px}#wishes button{min-height:100px;font-size:15px}}
+</style>
+<main><div class="in two">
+  <section aria-label="Dileğini seç"><p class="tip" id="tip">Bir dilek seç, istersen ikincisini ekle.</p><div id="wishes"></div><button class="luck show" id="show">Filmimi göster</button><button class="luck" id="luck">Kararsızım, kadere bırak</button></section>
+  <section aria-label="Filmin"><div id="ticket" aria-live="polite"></div>
+    <div class="act"><button id="next">Başka film öner</button><button id="copy">Biletimi kopyala</button></div></section>
+</div></main>
+
+<style>
+.no{background:var(--deep);padding-block:clamp(36px,5vw,64px)}
+.no h2{font-size:clamp(30px,5vw,44px);margin-bottom:22px}
+#bad{list-style:none;margin:0;padding:0;display:grid;gap:22px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#bad b{display:block;font:400 23px/1.2 Anton,Impact,sans-serif;color:var(--pink);margin-bottom:6px}
+footer{background:var(--ink);padding-block:26px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+footer a{color:var(--pink);display:inline-block;padding-block:10px}
+footer p{padding-block:10px}
+</style>
+<section class="no"><div class="in"><h2>2027'ye sakın bunlarla başlama</h2><ul id="bad"></ul></div></section>
+<footer><div class="in">
+  <p>Fallar eğlence için, filmler gerçekten iyi.</p>
+  <p>Teorinin sahibi: <a href="https://www.tiktok.com/@gunsfilms" style="padding:0">@gunsfilms</a></p>
+  <p>Filmleri seçen: <a href="https://www.tiktok.com/@thaliathegrace" style="padding:0">@thaliathegrace</a></p>
+</div></footer>
+
+<script>
+{
+// [dilek, ikon, [[film, yıl, yönetmen, dakika, neden, kehanet] x3]]
+const W=[
+["Aşk",'<path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.500C21 14.500 12 20 12 20z"/>',[
+ ["Before Sunrise",1995,"Richard Linklater",101,"Trende tanışan iki yabancı, Viyana'da tek bir gece.","Tanımadığın biriyle başlayan bir sohbet beklediğinden uzun sürecek.",[0,1,2,11]],
+ ["Amélie",2001,"Jean-Pierre Jeunet",122,"Herkesin hayatını düzeltip kendi aşkından kaçan bir kız.","Bu yıl ilk adımı sen atacaksın. Saklanmak yok.",[0,6,7,11]],
+ ["Harry Sally ile Tanışınca",1989,"Rob Reiner",96,"Arkadaş kalabilir miyiz sorusunun en güzel cevabı.","Aradığın kişi zaten rehberinde kayıtlı olabilir.",[0,9]]]],
+["Yeni bir ülke",'<path d="M3 13l18-9-6 17-4-7z"/><path d="M11 14l10-10"/>',[
+ ["Brooklyn",2015,"John Crowley",112,"İrlanda'dan New York'a taşınan Eilis, iki ev arasında kalıyor.","Bavul açılacak. Önce özleyecek, sonra alışacaksın.",[1,0,3,8,10]],
+ ["Bir Konuşabilse",2003,"Sofia Coppola",102,"Tokyo'da kaybolmuş iki insan birbirini buluyor.","Dilini bilmediğin bir şehirde kendini anlayacaksın.",[1,5,9]],
+ ["Paddington",2014,"Paul King",95,"Peru'dan Londra'ya gelen kibar bir ayı ve yeni ailesi.","Nereye gidersen git, sana kapısını açan biri çıkacak.",[1,2,9,10]],
+ ["Toskana Güneşi Altında",2003,"Audrey Wells",113,"Tatilde gördüğü eski bir villayı satın alıp orada kalan Frances.","Bir anlık karar, yepyeni bir ev. Pişman olmayacaksın.",[1,0,5,6,8,9,11]]]],
+["Macera",'<path d="M2 20L9 7l4 7 2.500-4L22 20z"/><circle cx="17.500" cy="5" r="2"/>',[
+ ["Walter Mitty'nin Gizli Yaşamı",2013,"Ben Stiller",114,"Hayal kurmayı bırakıp gerçekten yola çıkan bir adam.","Ertelediğin o bileti bu yıl alıyorsun.",[2,1,3,6,8]],
+ ["Yukarı Bak",2009,"Pete Docter",96,"Evini balonlarla uçuran Carl'dan geç kalmak diye bir şey yok dersi.","Plan bozulacak, asıl macera orada başlayacak.",[2,8,9,10]],
+ ["Büyük Budapeşte Oteli",2014,"Wes Anderson",99,"Çalıntı bir tablo, bir otel ve bitmeyen bir kovalamaca.","Kaosun ortasında bile şık kalacaksın.",[2,3,4,9,11]]]],
+["Kariyer",'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',[
+ ["Şeytan Marka Giyer",2006,"David Frankel",109,"Zor bir patron, hızlı bir yükseliş ve önemli bir soru.","Yükseleceksin ama neye hayır diyeceğini de öğreneceksin.",[3,6,8]],
+ ["Gizli Sayılar",2016,"Theodore Melfi",127,"NASA'yı uzaya taşıyan üç kadının gerçek hikâyesi.","Emeğin bu yıl görünür olacak. İsmin yazılacak.",[3,6,9]],
+ ["Stajyer",2015,"Nancy Meyers",121,"70 yaşında staja başlayan Ben ve yoğun patronu Jules.","Yeni başlayan olmaktan utanmadığın bir yıl.",[3,8,9]]]],
+["Para",'<circle cx="12" cy="12" r="9"/><path d="M10 7v7c0 3 5 2.500 5.500-1M8 12l6-3"/>',[
+ ["Ocean's Eleven",2001,"Steven Soderbergh",117,"On bir kişi, üç kumarhane, kusursuz bir plan.","Doğru ekiple büyük iş. Yasal olanından lütfen.",[4,2,9,11]],
+ ["Umudunu Kaybetme",2006,"Gabriele Muccino",117,"Oğluyla her şeye sıfırdan başlayan bir baba.","Yavaş gelecek ama hak ettiğin için gelecek.",[4,3,8,10]],
+ ["Milyoner",2008,"Danny Boyle",120,"Her cevabı yaşadıklarından bilen bir yarışmacı.","Boşa gitti sandığın tecrübe işe yarayacak.",[4,0,11]],
+ ["İyi Bir Yıl",2006,"Ridley Scott",117,"Londralı bir borsacıya Fransa'da bir bağ evi miras kalıyor.","Para gelecek ama asıl zenginlik yavaşlayınca başlayacak.",[4,0,1,5,8]]]],
+["Huzur",'<path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>',[
+ ["Perfect Days",2023,"Wim Wenders",124,"Tokyo'da küçük rutinleriyle mutlu olan bir adam.","Az şey, çok keyif. Telefon daha az, gökyüzü daha çok.",[5,3,7]],
+ ["Komşum Totoro",1988,"Hayao Miyazaki",86,"İki kız kardeş, bir orman ve kocaman yumuşak bir dost.","İçin yumuşayacak. Bol uyku görünüyor.",[5,2,10,11]],
+ ["Paterson",2016,"Jim Jarmusch",118,"Otobüs süren, şiir yazan, acele etmeyen biri.","Sıradan günlerin en sevdiğin günler olacak.",[5,0,3,7]]]],
+["Özgüven",'<path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/>',[
+ ["Bu Nasıl Sarışın",2001,"Robert Luketic",96,"Elle Woods'u küçümseyen herkes yanılıyor.","Seni küçümseyenler yıl sonunda tebrik edecek.",[6,0,3,8,9]],
+ ["Küçük Kadınlar",2019,"Greta Gerwig",135,"Jo March kendi hikâyesini kendi yazmak istiyor.","Kendi hikâyenin haklarını kimseye devretmiyorsun.",[6,0,3,4,7,10]],
+ ["Barbie",2023,"Greta Gerwig",114,"Kusursuz olmayı bırakıp insan olmayı seçmek.","Mükemmel değil gerçek olduğun bir yıl.",[6,2,8,11]]]],
+["Yaratıcılık",'<path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500-.8-1.700.5-3 2-3H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/>',[
+ ["Aşıklar Şehri",2016,"Damien Chazelle",128,"Hayallerin peşinden gitmenin bedeli ve güzelliği.","Üretmeye başlıyorsun. Seçmelerden korkma.",[7,0,3]],
+ ["Şef",2014,"Jon Favreau",114,"İşini bırakan bir şef, bir karavan ve yeniden gelen tutku.","Kendi işini kendi tarzınla yapacaksın.",[7,2,3,4,8,10]],
+ ["Küçük Cadı Kiki",1989,"Hayao Miyazaki",103,"İlhamı kaçan genç bir cadı uçmayı yeniden öğreniyor.","İlham kaçarsa dinlen, geri gelecek.",[7,1,3,5,6,8,9]]]],
+["Yeni başlangıç",'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.500 9.500l2 1.500M19.500 9.500l-2 1.500"/>',[
+ ["Frances Ha",2012,"Noah Baumbach",86,"Hayatı dağılmış ama dans etmeyi bırakmayan Frances.","Dağınık başlayacak, kendi evinde bitecek.",[8,7,9]],
+ ["Sil Baştan",2004,"Michel Gondry",108,"Bir ilişkiyi hafızadan silmek mümkün mü?","Geçmişi silmeden de baştan başlayabileceksin.",[8,0]],
+ ["Soul",2020,"Pete Docter",100,"Hayatın amacını ararken hayatın kendisini bulmak.","Büyük hedefi değil küçük anları fark edeceksin.",[8,3,5,7,11]]]],
+["Dostluk",'<circle cx="8" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M16 14.500c3.500-.5 6 1.500 6 5"/>',[
+ ["Can Dostum",2011,"Olivier Nakache, Éric Toledano",112,"Birbirine hiç benzemeyen iki adamın dostluğu.","Hayatına hiç beklemediğin bir dost giriyor.",[9,8]],
+ ["Booksmart",2019,"Olivia Wilde",102,"İki yakın arkadaş, kaçırdıkları her şey için tek gece.","Yıllarca anlatacağınız o gece bu yıl.",[9,2,6,11]],
+ ["Oyuncak Hikâyesi",1995,"John Lasseter",81,"Rakip başlayıp ayrılmaz olan Woody ve Buzz.","Gıcık olduğun biri en yakının olabilir.",[9,2]]]],
+["Aile",'<path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M12 17s-3-1.800-3-3.700a1.500 1.500 0 0 1 3-.3 1.500 1.500 0 0 1 3 .3c0 1.900-3 3.700-3 3.700z"/>',[
+ ["Küçük Gün Işığım",2006,"Jonathan Dayton, Valerie Faris",101,"Bozuk bir minibüste, bozuk ama birbirine tutunan bir aile.","Hep birlikte iteceksiniz ve o minibüs çalışacak.",[10,2,6]],
+ ["Coco",2017,"Lee Unkrich",105,"Müzik, hatırlamak ve kuşaklar arası bir barışma.","Büyüklerinden daha önce duymadığın bir hikâye dinleyeceksin.",[10,2,7,11]],
+ ["Zamanda Aşk",2013,"Richard Curtis",123,"Zamanda yolculuk edip sıradan günün değerini anlamak.","Aynı masada daha çok oturacaksınız.",[10,0,5,11]]]],
+["Sürpriz",'<path d="M12 2l2.500 7H22l-6 4.500 2.300 7.500-6.300-4.500L5.700 21 8 13.500 2 9h7.500z"/>',[
+ ["Her Şey Her Yerde Aynı Anda",2022,"Daniel Kwan, Daniel Scheinert",139,"Çamaşırhane, vergi dairesi ve sonsuz evren.","Her şey üst üste gelecek ama sonunda güleceksin.",[11,0,1,2,10]],
+ ["Bıçaklar Çekildi",2019,"Rian Johnson",130,"Herkesin sakladığı bir şey olan bir aile.","Dedikodu bol. Kazağın güzel, vicdanın rahat.",[11,4,6,10]],
+ ["Mamma Mia!",2008,"Phyllida Lloyd",108,"Bir ada, bir düğün, üç baba adayı ve ABBA.","Yaz planların tamamen değişecek. İyi ki.",[11,0,9,10]]]]
+];
+const BAD=[
+["Bugün Aslında Dündü","Aynı günü tekrar tekrar yaşarsın. 2026'yı baştan izlemek ister misin?"],
+["Son Durak","Yıl boyunca her merdivene, her kamyona şüpheyle bakarsın."],
+["Bir Rüya İçin Ağıt","Harika film ama yılın ilk filmi olmasın. Araya bir iki film koy, sonra izle."],
+["Evde Tek Başına","Tatil planı yaparsın, seni evde unuturlar."]];
+
+// fal: her dilek için [semboller, bahar, yaz, sonbahar, kış], sıra W ile aynı
+const FAL=[
+[["Fincanında yan yana iki kuş var, biri sana dönük.", "Fincanın dibinde yarım bir kalp duruyor, diğer yarısı yolda."], ["Uzun zamandır susan bir sohbet yeniden açılacak.", "Biri seni sandığından daha dikkatli dinliyor."], ["Bir akşam yürüyüşü planladığından üç saat uzun sürecek.", "Kalabalık bir masada tek bir kişiyle konuşacaksın."], ["Adını koymaktan kaçtığın şeyin adı konacak.", "Birine bir şarkı atacaksın, cevap gecikmeyecek."], ["Soğuk bir akşam gelen tek bir mesaj içini ısıtacak.", "Birinin atkısı sende kalacak, geri vermek için acele etmeyeceksin."]],
+[["Fincanında kanatları açık bir uçak görüyorum.", "Kenarda uzun bir yol var, ucu denize çıkıyor."], ["Beklediğin bir belge ya da onay için telefonun çalacak.", "Haritada hep baktığın o yer hakkında somut bir adım atacaksın."], ["Bavulu fazla dolduracaksın, en çok ince ceketi giyeceksin.", "Yabancı bir sokakta kendini tuhaf şekilde evinde hissedeceksin."], ["Yeni bir dilde ilk şakanı yapacaksın ve gülecekler.", "Uzaktan gelen bir haber planlarını hızlandıracak."], ["Yılın ilk haftalarında bir harita açacaksın ve bir daha kapatmayacaksın.", "Kar yağarken bir başvuru formunu bitirip göndereceksin."]],
+[["Fincanında bir dağ var, tepesinde küçük bir bayrak.", "Ortada bir at görüyorum, dizginleri senin elinde."], ["Son dakikada evet dediğin bir plan yılın en iyisi olacak.", "Ertelediğin bir bilet alınacak, hem de bir gece yarısı."], ["Yanlış yola sapacaksın ve doğru yer orası çıkacak.", "Telefonun çekmediği bir yerde çok güleceksin."], ["Korktuğun bir şeyi yapıp bu muymuş diyeceksin.", "Anlatırken kimsenin inanmadığı bir hikâyen olacak."], ["Evden hiç çıkmam dediğin gün en güzel hikâyen başlayacak.", "Yılın ilk ayında ani bir yol görünüyor, kalın çorap al."]],
+[["Fincanında bir merdiven var, son basamağı parlıyor.", "Bir anahtar görüyorum, uzun süredir çantanın dibinde."], ["Önemsiz sandığın bir mail önemli bir kapı açacak.", "Bir toplantıda söylediğin tek cümle akılda kalacak."], ["Birine hayır diyeceksin ve sana saygısı artacak.", "Adın, senin olmadığın bir odada iyi geçecek."], ["Emeğinin karşılığını isteyeceksin, bu kez sesin titremeyecek.", "Başkasının bitiremediği bir iş seninle tamamlanacak."], ["Yılın ilk haftalarında ertelediğin o maili göndereceksin.", "Masanı toplarken unuttuğun iyi bir fikri bulacaksın."]],
+[["Fincanında ağzı bağlı bir kese var, ipi gevşemiş.", "Kenarda bir balık görüyorum, eskiler buna kısmet der."], ["Unuttuğun bir alacak ya da eski bir emek geri dönecek.", "Küçük bir fikir ilk kez para kazandıracak."], ["Gereksiz bir şeyi almaktan son anda vazgeçeceksin, iyi ki.", "Bir tanıdığın, işine yarayacak birinin adını verecek."], ["Kendine uzun zamandır istediğin o şeyi gönül rahatlığıyla alacaksın.", "Hesabına bakıp ilk kez gülümseyeceğin bir akşam var."], ["Eski bir montun cebinden para çıkacak, bunu işaret say.", "Yıla küçük bir birikimle başlayacaksın, bozmaya kıyamayacaksın."]],
+[["Fincanın dibi bembeyaz, için ferahlıyor.", "Durgun bir göl görüyorum, üstünde tek bir yaprak."], ["Bir bildirimi kapatacaksın ve yokluğunu fark etmeyeceksin.", "Bir sabah alarmdan önce, dinlenmiş uyanacaksın."], ["Hiçbir şey yapmadığın bir gün yılın en iyi günü olacak.", "Uzun süredir kafana taktığın şeyi bir anda unutacaksın."], ["Kendine ait küçük bir rutinin olacak, kimseye vermeyeceksin.", "Biri sana ne kadar sakinsin diyecek, sen de şaşıracaksın."], ["Battaniye altında geçen bir pazar sana bir hafta yetecek.", "Dışarıda kar, elinde çay, aklında hiçbir şey yok."]],
+[["Fincanında bir taç var, biraz yan duruyor ama düşmüyor.", "Bir aslan görüyorum, uykudan yeni uyanmış."], ["Bir iltifatı geçiştirmeden sadece teşekkür edeceksin.", "Çekindiğin bir yere tek başına girip en iyi masaya oturacaksın."], ["Giymeye cesaret edemediğin o şeyi giyeceksin, soran çok olacak.", "Seni küçümseyen biri fikrini sormaya gelecek."], ["Aynanın önünde durup oldu bu diyeceksin.", "Eskiden canını sıkan bir yorum artık aklına bile gelmeyecek."], ["Yıla herkesin fark edeceği küçük bir değişiklikle gireceksin.", "Soğuk bir sabah aynaya bakıp hazırım diyeceksin."]],
+[["Fincanında bir kuş tüyü var, ucu hâlâ ıslak.", "Küçük bir kıvılcım görüyorum, sağa doğru büyüyor."], ["Gece aklına gelen bir fikri iyi ki not alacaksın.", "Yarım bıraktığın bir iş seni kendiliğinden çağıracak."], ["Hiç tanımadığın biri yaptığın şeye bayıldım yazacak.", "Sıkıldığın bir öğleden sonradan en iyi işin çıkacak."], ["Bitirdim diyeceksin ve gerçekten bitmiş olacak.", "Seninle aynı dili konuşan biriyle ortak bir iş var."], ["Uzun bir gecede boş bir sayfa nihayet dolacak.", "Yılın ilk karıyla birlikte ilk fikir de düşecek."]],
+[["Fincanında açık bir kapı var, eşiğinde sen duruyorsun.", "Bir güneş görüyorum, yarısı ufkun üstünde."], ["Dolabını boşaltırken aslında başka bir şeyi bırakacaksın.", "Uzun zamandır dilinde olan cümleyi nihayet söyleyeceksin."], ["Eski bir fotoğrafa bakıp ne çok yol geldim diyeceksin.", "Yeni bir adres, yeni bir saç ya da yeni bir numara görünüyor."], ["Kapandığına üzüldüğün bir kapıya bu kez teşekkür edeceksin.", "İlk kez yaptığın bir şey alışkanlığın olacak."], ["Yılın ilk günlerinde bir listeyi yırtıp yenisini yazacaksın.", "Bir çekmeceyi boşaltacaksın, içinde yer açılacak."]],
+[["Fincanında yuvarlak bir masa var, bir sandalye daha çekilmiş.", "İki el görüyorum, biri uzun zamandır uzanmış bekliyor."], ["Arayı açtığın biriyle hiç ara vermemiş gibi konuşacaksın.", "Yeni tanıştığın biri üçüncü buluşmada sırdaşın olacak."], ["Grupta aylardır konuşulan o plan gerçekten yapılacak.", "Karnın ağrıyana kadar güleceğin bir gece var, fotoğrafı bulanık çıkacak."], ["Zor bir gününde kapına yemekle gelen biri olacak.", "Bir arkadaşının güzel haberini ilk sen duyacaksın."], ["Bir ev buluşması sabaha kadar sürecek, kimse montunu bulamayacak.", "Soğukta seni bekleyen biri var, elinde iki kahveyle."]],
+[["Fincanında bir ev var, bütün ışıkları yanıyor.", "Kökü derin bir ağaç görüyorum, yeni bir dal vermiş."], ["Büyüklerinden daha önce hiç duymadığın bir hikâye dinleyeceksin.", "Evde uzun süredir konuşulmayan bir konu tatlıya bağlanacak."], ["Herkesin aynı sofraya oturduğu uzun bir akşam görünüyor.", "Eski bir tarif yeniden denenecek ve bu kez tutacak."], ["Annene ya da babana benzediğini fark edip güleceksin.", "Kan bağın olmayan birine ailem diyeceksin."], ["Kalabalık bir mutfakta herkes aynı anda konuşacak, sen gülümseyeceksin.", "Uzun süredir aramadığın bir akrabanı arayacaksın, iyi gelecek."]],
+[["Fincanında bir yıldız var, tam ortada, saklanmaya hiç niyeti yok.", "Şekil sürekli değişiyor, fincan bile emin değil."], ["Hiç beklemediğin bir yerden bir davet gelecek.", "Tesadüf sandığın bir karşılaşma tesadüf olmayacak."], ["Planın tamamen değişecek ve kimse eskisini özlemeyecek.", "Kaybettiğin bir şeyi ararken bambaşka bir şey bulacaksın."], ["Geçen yıl duysan inanmayacağın bir cümle kuracaksın.", "Sakladığın bir şeyi herkes zaten biliyormuş."], ["Yılın ilk ayında kapın ya da telefonun beklenmedik bir saatte çalacak.", "Sıradan bir salı günü hiç sıradan bitmeyecek."]]
+];
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],HARF="ABCDEFGHIİKLMNOÖPRSŞTUÜVYZ";
+// aynı film ve dilek hep aynı falı verir
+const fal=(ad,p)=>{
+  let n=7;for(const c of ad+p.join())n=(n*31+c.codePointAt(0))>>>0;
+  const al=k=>FAL[p[k%p.length]][k][(n>>>(k*3+2))%2];
+  return{sembol:al(0),donem:[["İlk yarı",al(4)+" "+al(1)],["İkinci yarı",al(2)+" "+al(3)]],ay:AY[(n>>>4)%12],harf:HARF[(n>>>9)%HARF.length]};
+};
+const $=i=>document.getElementById(i),h=window.claude?.hot;
+let s={p:[0],f:0},fresh=true; // fresh: ilk dokunuş hazır örneğin yerine geçer
+const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+$("wishes").innerHTML=W.map((w,i)=>`<button data-i="${i}">${ico(w[1])}${w[0]}</button>`).join("");
+$("bad").innerHTML=BAD.map(b=>`<li><b>${b[0]}</b>${b[1]}</li>`).join("");
+// her film: [ad, yıl, yönetmen, dakika, neden, kehanet, uyduğu dilekler (ilki ana dileği)]
+// ek filmler, aynı düzende
+const MORE=[
+["Aşk Engel Tanımaz", 1999, "Roger Michell", 124, "Notting Hill'de küçük bir kitapçıya dünyaca ünlü bir yıldız giriyor.", "Sıradan bir günde kapıdan sıra dışı biri girecek.", [0, 9, 11]],
+["Aşk ve Gurur", 2005, "Joe Wright", 127, "Elizabeth Bennet, Bay Darcy ve yanlış ilk izlenimler.", "İlk izlenimin yanılacak. İkinci şansı ver.", [0, 6, 10]],
+["Past Lives", 2023, "Celine Song", 106, "Çocukluk aşkı yıllar ve kıtalar sonra yeniden karşısında.", "Geçmişten biri yazacak. Bu kez ne hissettiğini bileceksin.", [0, 1]],
+["Julie & Julia", 2009, "Nora Ephron", 123, "Biri Paris'te, biri New York'ta, ikisi de mutfakta kendini buluyor.", "Hobi diye başladığın şey ciddiye binecek.", [1, 0, 3, 7, 8]],
+["Ye Dua Et Sev", 2010, "Ryan Murphy", 133, "Her şeyi bırakıp İtalya, Hindistan ve Bali'ye giden Liz.", "Önce iyi yiyecek, sonra iyi dinleneceksin. Gerisi gelir.", [1, 0, 2, 5, 8]],
+["Terminal", 2004, "Steven Spielberg", 128, "Ülkesine dönemeyen Viktor havalimanında bir hayat kuruyor.", "Beklemek zorunda kaldığın yerde bile dost edineceksin.", [1, 0, 9, 11]],
+["Moonrise Kingdom", 2012, "Wes Anderson", 94, "Bir adada birlikte kaçan iki çocuk ve peşlerindeki koca kasaba.", "Küçük bir kaçış planı bütün yılı güzelleştirecek.", [2, 0, 9]],
+["Kutsal Hazine Avcıları", 1981, "Steven Spielberg", 115, "Şapkası, kırbacı ve yılan korkusuyla Indiana Jones.", "Korktuğun şey yolunun üstünde. Yine de geçeceksin.", [2, 0, 11]],
+["Yürüyen Şato", 2004, "Hayao Miyazaki", 119, "Bir lanet, yürüyen bir şato ve kendini sevmeyi öğrenen Sophie.", "Kendini bambaşka bir gözle göreceksin.", [2, 0, 6, 11]],
+["Kazanma Sanatı", 2011, "Bennett Miller", 133, "Parası az bir takım, oyunu rakamlarla yeniden yazıyor.", "Bütçen küçük, fikrin büyük olacak.", [3, 4]],
+["Tatlı Bela", 2000, "Steven Soderbergh", 131, "Hukuk eğitimi olmadan dev bir şirkete kafa tutan Erin Brockovich.", "Diploman değil inadın konuşacak.", [3, 4, 6, 8]],
+["Jerry Maguire", 1996, "Cameron Crowe", 139, "İşini kaybeden bir menajer ve ona inanan tek müşterisi.", "Az ama gerçek insanlarla büyüyeceksin.", [3, 0, 4, 8]],
+["Crazy Rich Asians", 2018, "Jon M. Chu", 120, "Sevgilisinin ailesi beklediğinden çok, çok daha zengin.", "Lüks bir davet geliyor. Kendin gibi git.", [4, 0, 1, 10]],
+["Sıkıysa Yakala", 2002, "Steven Spielberg", 141, "Pilot, doktor, avukat. Hepsi aynı genç dolandırıcı.", "Rol yapmadan da kazanabildiğini göreceksin.", [4, 2, 11]],
+["Logan Lucky", 2017, "Steven Soderbergh", 118, "Şanssız bir aile, bir yarış pisti ve büyük bir soygun planı.", "Ailenin şansı bu yıl dönüyor.", [4, 2, 10]],
+["Küçük Orman", 2018, "Yim Soon-rye", 103, "Şehirden köyüne dönüp dört mevsim kendine yemek yapan Hye-won.", "Kendine iyi bakmayı öğreniyorsun. Tencereden başla.", [5, 8, 9, 10]],
+["The Straight Story", 1999, "David Lynch", 112, "Kardeşiyle barışmak için çim biçme makinesiyle yola çıkan Alvin.", "Yavaş gideceksin ama varacaksın.", [5, 2, 10]],
+["Columbus", 2017, "Kogonada", 104, "Mimarisiyle ünlü bir kasabada iki yabancının uzun yürüyüşleri.", "Uzun yürüyüşler, iyi sohbetler, sakin bir kafa.", [5, 7, 9]],
+["Hairspray", 2007, "Adam Shankman", 117, "Dans etmek isteyen Tracy, televizyonun kurallarını değiştiriyor.", "Sahne senin. Yer açmalarını bekleme.", [6, 7, 9]],
+["Acemi Prenses", 2001, "Garry Marshall", 115, "Mia bir sabah prenses olduğunu öğreniyor.", "Senin bile bilmediğin bir unvan geliyor.", [6, 10, 11]],
+["Mulan", 1998, "Tony Bancroft, Barry Cook", 88, "Ailesi için zırhı giyip herkesi şaşırtan bir kahraman.", "Yapamaz dedikleri şeyi yapacaksın.", [6, 2, 10]],
+["Ratatuy", 2007, "Brad Bird", 111, "Paris'in en iyi şefi olmak isteyen bir fare.", "Yeteneğin beklenmedik bir yerden çıkacak.", [7, 3, 9, 11]],
+["School of Rock", 2003, "Richard Linklater", 109, "Sahte bir öğretmen, gerçek bir rock grubu kuruyor.", "Sesini açacağın bir yıl. Komşular alışır.", [7, 6, 8, 9]],
+["Sing Street", 2016, "John Carney", 106, "Bir kızı etkilemek için grup kuran bir lise öğrencisi.", "Bahaneyle başladığın iş gerçek olacak.", [7, 0, 6, 9]],
+["Umut Işığım", 2012, "David O. Russell", 122, "Hayatını toparlamaya çalışan iki kişi ve bir dans yarışması.", "Kusursuz puan gerekmiyor, sahneye çıkman yeter.", [8, 0, 10]],
+["We Bought a Zoo", 2011, "Cameron Crowe", 124, "Bir baba çocuklarıyla hayvanat bahçesi olan bir eve taşınıyor.", "Yirmi saniyelik bir cesaret yılı değiştirecek.", [8, 2, 10]],
+["Begin Again", 2013, "John Carney", 104, "Kalbi kırık bir söz yazarı New York sokaklarında albüm kaydediyor.", "Kötü biten bir şeyden güzel bir şey üreteceksin.", [8, 3, 7, 9]],
+["Yüzük Kardeşliği", 2001, "Peter Jackson", 178, "Dokuz yol arkadaşı ve tek bir yüzük.", "Yol uzun ama yanında doğru insanlar var.", [9, 2]],
+["Harry Potter ve Felsefe Taşı", 2001, "Chris Columbus", 152, "Merdiven altından Hogwarts'a uzanan bir mektup.", "Beklediğin mektup bu yıl geliyor.", [9, 2, 8, 11]],
+["Nedimeler", 2011, "Paul Feig", 125, "En yakın arkadaşının düğünü ve kontrolden çıkan her şey.", "Bir düğün var. Olaylı ama çok güleceksiniz.", [9, 8, 11]],
+["İnanılmaz Aile", 2004, "Brad Bird", 115, "Emekli süper kahramanlar ve hiç normal olmayan çocukları.", "Ailenin gizli gücü ortaya çıkıyor.", [10, 2, 6]],
+["CODA", 2021, "Sian Heder", 111, "Sağır bir ailenin işiten tek üyesi şarkı söylemek istiyor.", "Hayalini söyleyeceksin ve seni anlayacaklar.", [10, 6, 7]],
+["Enkanto: Sihirli Dünya", 2021, "Jared Bush, Byron Howard", 102, "Herkesin sihirli olduğu ailede sihri olmayan tek kişi.", "Aileyi bir arada tutan sensin. Bu yıl fark edecekler.", [10, 6, 11]],
+["Truman Show", 1998, "Peter Weir", 103, "Bütün hayatı bir televizyon programı olan adam kapıyı buluyor.", "Alıştığın dünyanın dışında bir kapı var.", [11, 2, 8]],
+["Geleceğe Dönüş", 1985, "Robert Zemeckis", 116, "Bir DeLorean, bir profesör ve 1955'te geçen bir hafta.", "Zamanlaman bu yıl şaşırtıcı derecede iyi.", [11, 2, 9, 10]],
+["Ruhların Kaçışı", 2001, "Hayao Miyazaki", 125, "Ruhların hamamında çalışmak zorunda kalan küçük Chihiro.", "Garip bir yere düşecek, oradan güçlenerek çıkacaksın.", [11, 2, 3, 6]]
+];
+// az bilinenler, aynı düzende
+const AZ=[
+["Beginners", 2010, "Mike Mills", 105, "Babasının geç gelen cesaretinden sevmeyi öğrenen Oliver.", "Sevmek için geç kalmadığını bu yıl anlayacaksın.", [0, 8, 10]],
+["Fallen Leaves", 2023, "Aki Kaurismäki", 81, "Helsinki'de birbirinin numarasını kaybeden iki yalnız insan.", "Kaybettiğin bir numara değil, bir ihtimaldi. Geri geliyor.", [0, 5, 8]],
+["Medicine for Melancholy", 2008, "Barry Jenkins", 88, "Bir partiden sonra San Francisco'da birlikte geçirilen tek gün.", "Bir günlüğüne dediğin şey uzayacak.", [0, 11]],
+["Once", 2007, "John Carney", 86, "Dublin sokaklarında birlikte şarkı yazan iki müzisyen.", "Birlikte ürettiğin kişi kalbine de dokunacak.", [0, 7]],
+["Uzak İhtimal", 2009, "Mahmut Fazıl Coşkun", 90, "Galata'da bir müezzin ile komşusu arasında sessiz bir yakınlık.", "Söylenmeyen bir şey, söylenenden çok yer tutacak.", [0, 5]],
+["Le Havre", 2011, "Aki Kaurismäki", 93, "Liman kentinde bir çocuğu saklayan ayakkabı boyacısı ve mahallesi.", "Tanımadığın insanlar senin için birlik olacak.", [1, 9, 11]],
+["Ekmek ve Laleler", 2000, "Silvio Soldini", 114, "Mola yerinde unutulan Rosalba eve dönmek yerine Venedik'e gidiyor.", "Seni unuttukları yerde kendini bulacaksın.", [1, 0, 5, 8]],
+["Kamome Diner", 2006, "Naoko Ogigami", 102, "Helsinki'de Japon lokantası açan Sachie, ilk müşterisini bekliyor.", "Dükkân önce boş kalacak, sonra kokuyu alan gelecek.", [1, 3, 4, 5, 9]],
+["Limbo", 2020, "Ben Sharrock", 104, "Uzak bir İskoç adasında bekleyen, udunu çalamayan bir müzisyen.", "Beklerken sustuğun şey sonunda ses bulacak.", [1, 7, 9]],
+["Hunt for the Wilderpeople", 2016, "Taika Waititi", 101, "Yeni Zelanda ormanlarında kaçan bir çocuk ve huysuz amcası.", "Huysuz sandığın biri en iyi yol arkadaşın çıkacak.", [2, 9, 10]],
+["The Fall", 2006, "Tarsem Singh", 117, "Hastanede anlatılan bir masal, dünyanın en renkli macerasına dönüşüyor.", "Anlattığın hikâye gerçeği değiştirecek.", [2, 7, 11]],
+["Safety Not Guaranteed", 2012, "Colin Trevorrow", 86, "Gazeteye zamanda yolculuk için ortak arayan bir ilan veriliyor.", "Tuhaf bir ilan ya da mesaj göreceksin. Cevap ver.", [2, 0, 11]],
+["Tracks", 2013, "John Curran", 112, "Dört deve ve bir köpekle Avustralya çölünü yürüyen Robyn.", "Tek başına çıktığın yolda yalnız olmadığını göreceksin.", [2, 5, 6]],
+["Jiro Dreams of Sushi", 2011, "David Gelb", 81, "Seksen beş yaşında hâlâ daha iyisini arayan bir suşi ustası.", "Aynı işi her gün biraz daha iyi yapacaksın. Sır bu.", [3, 5, 7, 10]],
+["Big Night", 1996, "Campbell Scott, Stanley Tucci", 107, "İki kardeş, batmak üzere bir lokanta ve hayatlarının yemeği.", "Büyük bir geceye hazırlanıyorsun. Ertesi sabahı daha güzel.", [3, 4, 7, 10]],
+["Support the Girls", 2018, "Andrew Bujalski", 90, "Zor bir günde ekibini ayakta tutan bir bar müdürü.", "İşin yükünü değil, ekibin sevgisini hatırlayacaksın.", [3, 9]],
+["Departures", 2008, "Yojiro Takita", 130, "Orkestrası dağılan bir çellist hiç aklında olmayan bir iş buluyor.", "Hiç düşünmediğin bir iş sana çok yakışacak.", [3, 8, 10]],
+["The Castle", 1997, "Rob Sitch", 84, "Evini satmayı reddeden, dünyanın en inatçı ve en tatlı ailesi.", "Elindekinin değerini parayla ölçemeyecekler.", [4, 6, 10]],
+["Nine Queens", 2000, "Fabián Bielinsky", 114, "Buenos Aires'te iki dolandırıcı ve çok değerli sahte pullar.", "Fazla iyi görünen bir teklife iki kez bak.", [4, 2, 11]],
+["First Cow", 2019, "Kelly Reichardt", 122, "İki dost, bir inek ve kapış kapış satılan çörekler.", "Küçük bir iş fikri, büyük bir dostluk.", [4, 5, 9]],
+["Waking Ned", 1998, "Kirk Jones", 91, "Küçük bir İrlanda köyünde piyango vuruyor ama kime?", "Büyük ikramiye paylaşınca güzelleşecek.", [4, 9, 11]],
+["Still Walking", 2008, "Hirokazu Kore-eda", 114, "Bir aile, bir yaz günü ve söylenmeden kalanlar.", "Mutfakta geçen sıradan bir gün aklından çıkmayacak.", [5, 10]],
+["Our Little Sister", 2015, "Hirokazu Kore-eda", 128, "Üç kız kardeş hiç tanımadıkları küçük kardeşlerini eve alıyor.", "Sofraya bir kişi daha eklenecek ve ev tamamlanacak.", [5, 8, 10]],
+["Sweet Bean", 2015, "Naomi Kawase", 113, "Küçük bir tatlıcıya elinde eşsiz bir tarifle gelen yaşlı bir kadın.", "Bir ustadan sabrı öğreneceksin.", [5, 3, 7, 9]],
+["Whale Rider", 2002, "Niki Caro", 101, "Lider olamazsın denen Maori kızı Pai, kendini kanıtlıyor.", "Sıranı beklemekten vazgeçip öne çıkacaksın.", [6, 2, 10]],
+["Muriel'in Düğünü", 1994, "P.J. Hogan", 106, "ABBA dinleyip hayal kuran Muriel küçük kasabasından kaçıyor.", "Başkası gibi olmayı bırakınca hayatın bir şarkı olacak.", [6, 8, 9, 11]],
+["We Are the Best!", 2013, "Lukas Moodysson", 102, "1982, Stockholm. Çalmayı bilmeden punk grubu kuran üç kız.", "Hazır olmayı beklemeden başlayacaksın.", [6, 7, 9]],
+["Whisper of the Heart", 1995, "Yoshifumi Kondō", 111, "Kütüphane kartlarındaki bir ismin peşine düşen Shizuku.", "İlk taslağın kusurlu olacak ve bu çok güzel.", [7, 0, 5, 6]],
+["Be Kind Rewind", 2008, "Michel Gondry", 102, "Silinen kasetlerin yerine filmleri kendileri çeken iki arkadaş.", "Bozulan bir şeyi tamir ederken daha iyisini yapacaksın.", [7, 4, 9, 11]],
+["Linda Linda Linda", 2005, "Nobuhiro Yamashita", 114, "Koreli bir öğrenci, üç günde Japon bir gruba solist oluyor.", "Dilini tam bilmediğin yerde sesin duyulacak.", [7, 1, 6, 9]],
+["Gloria", 2013, "Sebastián Lelio", 110, "Elli sekiz yaşında, dans pistinden inmeyen bir kadın.", "Şarkı değişecek, sen dans etmeye devam edeceksin.", [8, 0, 6]],
+["The Station Agent", 2003, "Tom McCarthy", 89, "Yalnız kalmak için taşınan Fin'i iki komşusu rahat bırakmıyor.", "Yalnız kalmak isteyeceksin, iyi ki izin vermeyecekler.", [8, 5, 9]],
+["Kikujiro", 1999, "Takeshi Kitano", 121, "Annesini arayan bir çocuk ve ona eşlik eden en sorumsuz yetişkin.", "Yolun sonu değil, yol arkadaşın hatırda kalacak.", [9, 2, 10, 11]],
+["C'mon C'mon", 2021, "Mike Mills", 109, "Radyocu Johnny, yeğeniyle şehir şehir çocukları dinliyor.", "Bir çocuğun sorusu sana çok şey anlatacak.", [10, 3, 5]],
+["The Farewell", 2019, "Lulu Wang", 100, "New York'tan Çin'e, büyük bir sırrı saklayan bir aile buluşması.", "Ailende herkes bir şeyi biliyor. Sevgiden susuyorlar.", [10, 1, 11]],
+["One Cut of the Dead", 2017, "Shinichiro Ueda", 96, "Ucuz bir zombi filmi çekimi. İlk yarım saat sabret, sonrası sürpriz.", "Başta anlamsız gelen her şey sonunda yerine oturacak.", [11, 3, 7, 10]],
+["Coherence", 2013, "James Ward Byrkit", 89, "Kuyruklu yıldızın geçtiği gece bir akşam yemeği tuhaflaşıyor.", "Tanıdığını sandığın bir masada çok şaşıracaksın.", [11, 9]]
+];
+const ALL=[...W.flatMap(w=>w[2]),...MORE,...AZ],GIZLI=new Set(AZ);
+const list=()=>{
+  const l=ALL.filter(f=>s.p.every(i=>f[6].includes(i))).sort((a,b)=>(s.p.includes(b[6][0])-s.p.includes(a[6][0]))||a[6].length-b[6].length);
+  // bir bilindik, bir az bilinen
+  const a=l.filter(f=>!GIZLI.has(f)),b=l.filter(f=>GIZLI.has(f)),o=[];
+  for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}
+  return o;
+};
+const names=()=>s.p.map(i=>W[i][0]).join(" + ");
+const draw=go=>{
+  const l=list(),film=l[s.f%l.length],[t,y,d,m,why,say,tags]=film;
+  const x=fal(t,s.p);
+  $("next").hidden=l.length<2;$("next").textContent=`Başka film (${s.f%l.length+1}/${l.length})`;
+  document.querySelectorAll("#wishes button").forEach((b,i)=>b.setAttribute("aria-pressed",s.p.includes(i)));
+  $("ticket").innerHTML=`<div class="tk${go?" go":""}"><div class="top"><div><small>${s.p.length>1?"Dileklerin":"Dileğin"}: ${names()}</small><h2>${t}</h2></div>${ico(W[s.p.includes(tags[0])?tags[0]:s.p[0]][1])}</div>
+  <div class="mid"><p class="meta">${y}, ${d}${GIZLI.has(film)?' <span class="az">Az bilinen</span>':""}</p><p>${why}</p><div class="fal"><h3>2027 falın</h3><p>${x.sembol} ${say}</p>
+  <dl>${x.donem.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join("")}</dl></div></div>
+  <div class="cut"><i></i></div>
+  <div class="end"><span>Şanslı ayın<b>${x.ay}</b></span><span>Uğurlu harfin<b>${x.harf}</b></span><span>Film süresi<b>${m} dk</b></span></div></div>`;
+  $("copy").textContent="Biletimi kopyala";
+};
+const go=()=>{if(innerWidth<860)$("ticket").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("wishes").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.i;
+  if(s.p.includes(i)){if(s.p.length>1)s.p=s.p.filter(x=>x!==i)}
+  else s.p=fresh?[i]:[...s.p,i].slice(-2);
+  fresh=false;s.f=Math.floor(Math.random()*list().length);draw(true);
+};
+$("show").onclick=go;
+$("luck").onclick=()=>{let i;do i=Math.floor(Math.random()*W.length);while(s.p.includes(i));fresh=true;s={p:[i],f:0};s.f=Math.floor(Math.random()*list().length);draw(true);go()};
+$("next").onclick=()=>{s.f=(s.f+1)%list().length;draw(true)};
+$("copy").onclick=async()=>{
+  const l=list(),f=l[s.f%l.length],x=fal(f[0],s.p);
+  try{await navigator.clipboard.writeText(`2027'den dileğim: ${names()}\nYılın ilk filmi: ${f[0]} (${f[1]})\n2027 falım: ${x.sembol} ${f[5]}\n${x.donem.map(d=>d.join(": ")).join("\n")}\nŞanslı ayım: ${x.ay}, uğurlu harfim: ${x.harf}`);$("copy").textContent="Kopyalandı"}
+  catch{$("copy").textContent="Ekran görüntüsü al"}
+};
+h?.snapshot?.(()=>s);
+const start=d=>{if(Array.isArray(d?.p)&&d.p.length&&d.p.every(i=>W[i])){s={p:d.p.slice(0,2),f:d.f|0};fresh=false}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
