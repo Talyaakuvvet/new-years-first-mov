@@ -437,8 +437,10 @@ const AZ=[
 ["Coherence", 2013, "James Ward Byrkit", 89, "Kuyruklu yıldızın geçtiği gece bir akşam yemeği tuhaflaşıyor.", "Tanıdığını sandığın bir masada çok şaşıracaksın.", [11, 9]]
 ];
 const ALL=[...W.flatMap(w=>w[2]),...MORE,...AZ],GIZLI=new Set(AZ);
+// sıra her ziyarette karışır, sayaç hep 1'den başlar
+const SIRA=new Map(ALL.map(f=>[f,Math.random()]));
 const list=()=>{
-  const l=ALL.filter(f=>s.p.every(i=>f[6].includes(i))).sort((a,b)=>(s.p.includes(b[6][0])-s.p.includes(a[6][0]))||a[6].length-b[6].length);
+  const l=ALL.filter(f=>s.p.every(i=>f[6].includes(i))).sort((a,b)=>(s.p.includes(b[6][0])-s.p.includes(a[6][0]))||SIRA.get(a)-SIRA.get(b));
   // bir bilindik, bir az bilinen
   const a=l.filter(f=>!GIZLI.has(f)),b=l.filter(f=>GIZLI.has(f)),o=[];
   for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}
@@ -462,10 +464,10 @@ $("wishes").onclick=e=>{
   const i=+b.dataset.i;
   if(s.p.includes(i)){if(s.p.length>1)s.p=s.p.filter(x=>x!==i)}
   else s.p=fresh?[i]:[...s.p,i].slice(-2);
-  fresh=false;s.f=Math.floor(Math.random()*list().length);draw(true);
+  fresh=false;s.f=0;draw(true);
 };
 $("show").onclick=go;
-$("luck").onclick=()=>{let i;do i=Math.floor(Math.random()*W.length);while(s.p.includes(i));fresh=true;s={p:[i],f:0};s.f=Math.floor(Math.random()*list().length);draw(true);go()};
+$("luck").onclick=()=>{let i;do i=Math.floor(Math.random()*W.length);while(s.p.includes(i));fresh=true;s={p:[i],f:0};draw(true);go()};
 $("next").onclick=()=>{s.f=(s.f+1)%list().length;draw(true)};
 // story görseli, 1080x1920
 const gorsel=async()=>{
