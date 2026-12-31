@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Yılın ilk filmi</title>
-<meta name="description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren.">
+<meta name="description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren. / Pick a wish, get your 2027 fortune and first film.">
 <meta property="og:title" content="2027'den ne istiyorsun?">
-<meta property="og:description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren.">
+<meta property="og:description" content="Dileğini seç, 2027 falını ve yılın ilk filmini öğren. / Pick a wish, get your 2027 fortune and first film.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,11 +33,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 .board h1{font-size:clamp(34px,7.4vw,52px)}
 .board p{font-weight:500;margin-top:8px}
 .floor{height:34px}
+.dil{display:flex;justify-content:flex-end;gap:4px;max-width:860px;margin:0 auto 12px}
+.dil button{min-width:48px;min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--pink);font-weight:700}
+.dil [aria-pressed=true]{background:var(--paper);color:var(--ink)}
 </style>
 <header class="hero">
   <div class="in">
+    <div class="dil" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
     <div class="sign"><div class="bulbs"></div>
-      <div class="board"><h1>2027'den ne istiyorsun?</h1><p>2027'de izlediğin ilk film, yılının temasını belirliyor. Dikkatli seç.</p></div>
+      <div class="board"><h1 data-t="h1">2027'den ne istiyorsun?</h1><p data-t="sub">2027'de izlediğin ilk film, yılının temasını belirliyor. Dikkatli seç.</p></div>
     </div>
   </div>
   <div class="floor"></div>
@@ -79,10 +83,23 @@ svg.i{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:44px}#wishes button{min-height:100px;font-size:15px}}
 </style>
 <main><div class="in two">
-  <section aria-label="Dileğini seç"><p class="tip" id="tip">Bir dilek seç, istersen ikincisini ekle.</p><div id="wishes"></div><button class="luck show" id="show">Filmimi göster</button><button class="luck" id="luck">Kararsızım, kadere bırak</button></section>
+  <section aria-label="Dileğini seç"><p class="tip" id="tip" data-t="tip">Bir dilek seç, istersen ikincisini ekle.</p><div id="wishes"></div><button class="luck show" id="show" data-t="show">Filmimi göster</button><button class="luck" id="luck" data-t="luck">Kararsızım, kadere bırak</button></section>
   <section aria-label="Filmin"><div id="ticket" aria-live="polite"></div>
-    <div class="act"><button id="next">Başka film öner</button><button id="copy">Biletimi kopyala</button></div></section>
+    <div class="act"><button id="next">Başka film öner</button><button id="save" data-t="save">Biletimi indir</button></div></section>
 </div></main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:16px;background:var(--ink);color:#fff;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);text-align:center}
+dialog::backdrop{background:rgba(58,4,16,.75)}
+dialog img{display:block;margin:auto;max-width:100%;max-height:calc(100dvh - 230px);border-radius:12px;-webkit-touch-callout:default}
+dialog p{margin:12px 0;font-size:15px}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--pink);color:var(--ink);font-weight:700;text-decoration:none}
+.row>[hidden]{display:none}#close{background:none;color:#fff;border:2px solid var(--pink)}
+</style>
+<dialog id="dlg" aria-label="Biletin hazır"><img id="img" alt="2027 biletin">
+  <p data-t="hint">Buton çalışmazsa görsele basılı tutup kaydet.</p>
+  <div class="row"><button id="share" data-t="share">Paylaş</button><a id="dl" data-t="dl" download="2027-biletim.png">İndir</a><button id="close" data-t="close">Kapat</button></div></dialog>
 
 <style>
 .no{background:var(--deep);padding-block:clamp(36px,5vw,64px)}
@@ -94,11 +111,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-betwee
 footer a{color:var(--pink);display:inline-block;padding-block:10px}
 footer p{padding-block:10px}
 </style>
-<section class="no"><div class="in"><h2>2027'ye sakın bunlarla başlama</h2><ul id="bad"></ul></div></section>
+<section class="no"><div class="in"><h2 data-t="bad">2027'ye sakın bunlarla başlama</h2><ul id="bad"></ul></div></section>
 <footer><div class="in">
-  <p>Fallar eğlence için, filmler gerçekten iyi.</p>
-  <p>Teorinin sahibi: <a href="https://www.tiktok.com/@gunsfilms" style="padding:0">@gunsfilms</a></p>
-  <p>Filmleri seçen: <a href="https://www.tiktok.com/@thaliathegrace" style="padding:0">@thaliathegrace</a></p>
+  <p data-t="note">Fallar eğlence için, filmler gerçekten iyi.</p>
+  <p><span data-t="theory">Teorinin sahibi:</span> <a href="https://www.tiktok.com/@gunsfilms" style="padding:0">@gunsfilms</a></p>
+  <p><span data-t="by">Filmleri seçen:</span> <a href="https://www.instagram.com/talyalogs/" style="padding:0">@talyalogs</a></p>
 </div></footer>
 
 <script>
@@ -181,14 +198,164 @@ const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos",
 // aynı film ve dilek hep aynı falı verir
 const fal=(ad,p)=>{
   let n=7;for(const c of ad+p.join())n=(n*31+c.codePointAt(0))>>>0;
-  const al=k=>FAL[p[k%p.length]][k][(n>>>(k*3+2))%2];
-  return{sembol:al(0),donem:[["İlk yarı",al(4)+" "+al(1)],["İkinci yarı",al(2)+" "+al(3)]],ay:AY[(n>>>4)%12],harf:HARF[(n>>>9)%HARF.length]};
+  const en=L==="en",H=en?HARFEN:HARF,al=k=>(en?FALEN:FAL)[p[k%p.length]][k][(n>>>(k*3+2))%2];
+  return{sembol:al(0),donem:[[M("p1"),al(4)+" "+al(1)],[M("p2"),al(2)+" "+al(3)]],ay:(en?AYEN:AY)[(n>>>4)%12],harf:H[(n>>>9)%H.length]};
 };
+// İngilizce: film adı (tr) -> [ad, neden, kehanet]
+const EN={
+"Before Sunrise":["Before Sunrise", "Two strangers meet on a train and share one night in Vienna.", "A chat with a stranger will last much longer than you expect."],
+"Amélie":["Amélie", "A girl who fixes everyone's life while hiding from her own love story.", "This year you make the first move. No more hiding."],
+"Harry Sally ile Tanışınca":["When Harry Met Sally...", "The best answer ever given to: can we just be friends?", "The person you're looking for may already be in your contacts."],
+"Brooklyn":["Brooklyn", "Eilis leaves Ireland for New York and is torn between two homes.", "The suitcase comes out. First you'll miss home, then you'll have two."],
+"Bir Konuşabilse":["Lost in Translation", "Two lost people find each other in Tokyo.", "You'll understand yourself in a city whose language you don't speak."],
+"Paddington":["Paddington", "A very polite bear from Peru finds a family in London.", "Wherever you go, someone will open their door."],
+"Toskana Güneşi Altında":["Under the Tuscan Sun", "Frances buys a crumbling villa on holiday and stays.", "One sudden decision, one brand new home. No regrets."],
+"Walter Mitty'nin Gizli Yaşamı":["The Secret Life of Walter Mitty", "A man stops daydreaming and actually sets off.", "That ticket you keep postponing? You buy it this year."],
+"Yukarı Bak":["Up", "Carl flies his house with balloons and proves it's never too late.", "The plan will fall apart. That's where the adventure starts."],
+"Büyük Budapeşte Oteli":["The Grand Budapest Hotel", "A stolen painting, a hotel and a chase that never ends.", "You'll stay elegant even in the middle of chaos."],
+"Şeytan Marka Giyer":["The Devil Wears Prada", "A tough boss, a fast rise and one important question.", "You'll move up, and you'll learn what to say no to."],
+"Gizli Sayılar":["Hidden Figures", "The true story of three women who helped NASA reach space.", "Your work gets seen this year, with your name on it."],
+"Stajyer":["The Intern", "Ben starts an internship at 70 with a very busy boss.", "A year when being a beginner is nothing to be shy about."],
+"Ocean's Eleven":["Ocean's Eleven", "Eleven people, three casinos, one perfect plan.", "The right team, a big win. The legal kind, please."],
+"Umudunu Kaybetme":["The Pursuit of Happyness", "A father starts from zero with his son by his side.", "It will come slowly, and it will come because you earned it."],
+"Milyoner":["Slumdog Millionaire", "A contestant who knows every answer because he lived it.", "The experience you thought was wasted will pay off."],
+"İyi Bir Yıl":["A Good Year", "A London trader inherits a vineyard in France.", "Money comes, but the real wealth starts when you slow down."],
+"Perfect Days":["Perfect Days", "A man in Tokyo, happy with his small routines.", "Fewer things, more joy. Less phone, more sky."],
+"Komşum Totoro":["My Neighbor Totoro", "Two sisters, a forest and one huge, soft friend.", "Your heart softens. I see a lot of good sleep."],
+"Paterson":["Paterson", "He drives a bus, writes poems and never hurries.", "Ordinary days will become your favourite days."],
+"Bu Nasıl Sarışın":["Legally Blonde", "Everyone who underestimates Elle Woods is wrong.", "Those who doubted you will congratulate you by December."],
+"Küçük Kadınlar":["Little Women", "Jo March wants to write her own story herself.", "You're not signing away the rights to your own story."],
+"Barbie":["Barbie", "Giving up being perfect and choosing to be human.", "A year of being real instead of perfect."],
+"Aşıklar Şehri":["La La Land", "The price and the beauty of chasing a dream.", "You start creating. Don't fear the audition."],
+"Şef":["Chef", "A chef quits, buys a food truck and finds his spark again.", "You'll do your own thing, your own way."],
+"Küçük Cadı Kiki":["Kiki's Delivery Service", "A young witch loses her spark and learns to fly again.", "If inspiration leaves, rest. It comes back."],
+"Frances Ha":["Frances Ha", "Frances' life is a mess, but she never stops dancing.", "It starts messy and ends in a place of your own."],
+"Sil Baştan":["Eternal Sunshine of the Spotless Mind", "Can you really erase a relationship from memory?", "You can begin again without deleting the past."],
+"Soul":["Soul", "Looking for life's purpose and finding life itself.", "You'll notice the small moments, not just the big goal."],
+"Can Dostum":["The Intouchables", "A friendship between two men with nothing in common.", "A friend you never saw coming is on the way."],
+"Booksmart":["Booksmart", "Two best friends have one night to catch up on everything they missed.", "The night you'll talk about for years happens this year."],
+"Oyuncak Hikâyesi":["Toy Story", "Woody and Buzz start as rivals and end up inseparable.", "Someone who annoys you may become your closest friend."],
+"Küçük Gün Işığım":["Little Miss Sunshine", "A broken family in a broken van, holding on to each other.", "You'll all push together, and that van will start."],
+"Coco":["Coco", "Music, memory and peace between generations.", "An elder will tell you a story you've never heard."],
+"Zamanda Aşk":["About Time", "Travelling through time to learn the value of an ordinary day.", "You'll spend more evenings around the same table."],
+"Her Şey Her Yerde Aynı Anda":["Everything Everywhere All at Once", "A laundromat, a tax office and infinite universes.", "Everything will happen at once, and you'll laugh at the end."],
+"Bıçaklar Çekildi":["Knives Out", "A family where everyone is hiding something.", "Plenty of gossip. Great sweater, clear conscience."],
+"Mamma Mia!":["Mamma Mia!", "One island, one wedding, three possible dads and ABBA.", "Your summer plans will change completely. Thank goodness."],
+"Aşk Engel Tanımaz":["Notting Hill", "A world famous star walks into a small bookshop.", "On an ordinary day, someone extraordinary walks in."],
+"Aşk ve Gurur":["Pride & Prejudice", "Elizabeth Bennet, Mr. Darcy and wrong first impressions.", "Your first impression will be wrong. Give it a second chance."],
+"Past Lives":["Past Lives", "A childhood love returns years and continents later.", "Someone from the past will write. This time you'll know how you feel."],
+"Julie & Julia":["Julie & Julia", "One in Paris, one in New York, both finding themselves in the kitchen.", "The hobby you started for fun gets serious."],
+"Ye Dua Et Sev":["Eat Pray Love", "Liz leaves everything for Italy, India and Bali.", "First you'll eat well, then rest well. The rest follows."],
+"Terminal":["The Terminal", "Unable to go home, Viktor builds a life in an airport.", "Even where you're forced to wait, you'll make friends."],
+"Moonrise Kingdom":["Moonrise Kingdom", "Two kids run away together and a whole island follows.", "A tiny escape plan will make the whole year better."],
+"Kutsal Hazine Avcıları":["Raiders of the Lost Ark", "Indiana Jones, his hat, his whip and his fear of snakes.", "The thing you fear is on your path. You'll pass anyway."],
+"Yürüyen Şato":["Howl's Moving Castle", "A curse, a walking castle and Sophie learning to like herself.", "You'll see yourself with completely new eyes."],
+"Kazanma Sanatı":["Moneyball", "A team with no money rewrites the game with numbers.", "Small budget, big idea."],
+"Tatlı Bela":["Erin Brockovich", "Erin takes on a giant company without a law degree.", "Your stubbornness will speak louder than your diploma."],
+"Jerry Maguire":["Jerry Maguire", "An agent loses his job and keeps one client who believes in him.", "You'll grow with fewer, realer people."],
+"Crazy Rich Asians":["Crazy Rich Asians", "Her boyfriend's family is much, much richer than she thought.", "A fancy invitation is coming. Go as yourself."],
+"Sıkıysa Yakala":["Catch Me If You Can", "Pilot, doctor, lawyer. All the same young con man.", "You'll see that you can win without pretending."],
+"Logan Lucky":["Logan Lucky", "An unlucky family, a race track and a big heist.", "Your family's luck turns this year."],
+"Küçük Orman":["Little Forest", "Hye-won returns to her village and cooks through four seasons.", "You're learning to look after yourself. Start with a pot."],
+"The Straight Story":["The Straight Story", "Alvin rides a lawnmower to make peace with his brother.", "You'll go slowly, and you'll arrive."],
+"Columbus":["Columbus", "Two strangers take long walks in a town known for its architecture.", "Long walks, good talks, a quiet mind."],
+"Hairspray":["Hairspray", "Tracy wants to dance and changes the rules of television.", "The stage is yours. Don't wait for them to make room."],
+"Acemi Prenses":["The Princess Diaries", "One morning Mia learns she's a princess.", "A title even you didn't know about is coming."],
+"Mulan":["Mulan", "She puts on the armour for her family and surprises everyone.", "You'll do the thing they said you couldn't."],
+"Ratatuy":["Ratatouille", "A rat who wants to be the best chef in Paris.", "Your talent will show up from an unexpected place."],
+"School of Rock":["School of Rock", "A fake teacher starts a very real rock band.", "A year to turn up the volume. The neighbours will adjust."],
+"Sing Street":["Sing Street", "A schoolboy starts a band to impress a girl.", "What began as an excuse becomes the real thing."],
+"Umut Işığım":["Silver Linings Playbook", "Two people putting their lives back together, and a dance contest.", "You don't need a perfect score. Just step on stage."],
+"We Bought a Zoo":["We Bought a Zoo", "A dad and his kids move into a house that comes with a zoo.", "Twenty seconds of courage will change the year."],
+"Begin Again":["Begin Again", "A heartbroken songwriter records an album on the streets of New York.", "You'll make something beautiful out of a bad ending."],
+"Yüzük Kardeşliği":["The Fellowship of the Ring", "Nine companions and one ring.", "The road is long, but the right people are beside you."],
+"Harry Potter ve Felsefe Taşı":["Harry Potter and the Philosopher's Stone", "A letter that leads from under the stairs to Hogwarts.", "The letter you've been waiting for arrives this year."],
+"Nedimeler":["Bridesmaids", "Her best friend's wedding, and everything getting out of hand.", "I see a wedding. Dramatic, but you'll laugh so much."],
+"İnanılmaz Aile":["The Incredibles", "Retired superheroes and their not at all normal kids.", "Your family's secret power is about to show."],
+"CODA":["CODA", "The only hearing member of a deaf family wants to sing.", "You'll say your dream out loud, and they'll understand."],
+"Enkanto: Sihirli Dünya":["Encanto", "The only one without magic in a family full of it.", "You're the one holding everyone together. They'll notice this year."],
+"Truman Show":["The Truman Show", "A man whose life is a TV show finds the door.", "There's a door outside the world you're used to."],
+"Geleceğe Dönüş":["Back to the Future", "A DeLorean, a professor and one week in 1955.", "Your timing is surprisingly good this year."],
+"Ruhların Kaçışı":["Spirited Away", "Little Chihiro has to work in a bathhouse for spirits.", "You'll land somewhere strange and come out stronger."],
+"Beginners":["Beginners", "Oliver learns how to love from his father's late courage.", "This year you'll see it's not too late to love."],
+"Fallen Leaves":["Fallen Leaves", "Two lonely people in Helsinki lose each other's number.", "What you lost wasn't a number, it was a chance. It's coming back."],
+"Medicine for Melancholy":["Medicine for Melancholy", "One day together in San Francisco after a party.", "What was meant to be one day will last longer."],
+"Once":["Once", "Two musicians write songs together on the streets of Dublin.", "The person you create with will touch your heart too."],
+"Uzak İhtimal":["Wrong Rosary", "A quiet closeness between a muezzin and his neighbour in Istanbul.", "Something unsaid will matter more than what was said."],
+"Le Havre":["Le Havre", "A shoe shiner and his neighbourhood hide a boy in a port town.", "People you don't know will come together for you."],
+"Ekmek ve Laleler":["Bread and Tulips", "Left behind at a rest stop, Rosalba goes to Venice instead of home.", "You'll find yourself where they forgot you."],
+"Kamome Diner":["Kamome Diner", "Sachie opens a Japanese diner in Helsinki and waits for a customer.", "The shop is empty at first. Then they smell the cooking."],
+"Limbo":["Limbo", "A musician waits on a remote Scottish island, unable to play his oud.", "What went quiet while you waited will find its voice."],
+"Hunt for the Wilderpeople":["Hunt for the Wilderpeople", "A runaway kid and his grumpy uncle in the New Zealand bush.", "Someone you find grumpy will be your best travel buddy."],
+"The Fall":["The Fall", "A story told in a hospital becomes the most colourful adventure.", "The story you tell will change what's real."],
+"Safety Not Guaranteed":["Safety Not Guaranteed", "Someone places an ad looking for a time travel partner.", "You'll see a strange ad or message. Answer it."],
+"Tracks":["Tracks", "Robyn crosses the Australian desert with four camels and a dog.", "On a road you take alone, you'll see you're not lonely."],
+"Jiro Dreams of Sushi":["Jiro Dreams of Sushi", "A sushi master, 85, still trying to do better.", "You'll do the same thing a little better every day. That's the secret."],
+"Big Night":["Big Night", "Two brothers, a failing restaurant and the meal of their lives.", "You're preparing for a big night. The morning after is even better."],
+"Support the Girls":["Support the Girls", "A bar manager keeps her team standing on a very hard day.", "You'll remember the love of the team, not the load of the work."],
+"Departures":["Departures", "A cellist loses his orchestra and finds a job he never imagined.", "A job you never considered will suit you perfectly."],
+"The Castle":["The Castle", "The sweetest, most stubborn family refuses to sell their home.", "They won't be able to put a price on what you have."],
+"Nine Queens":["Nine Queens", "Two con men in Buenos Aires and some very valuable fake stamps.", "If an offer looks too good, look twice."],
+"First Cow":["First Cow", "Two friends, one cow and cakes that sell out every day.", "A small business idea, a big friendship."],
+"Waking Ned":["Waking Ned", "Someone in a tiny Irish village has won the lottery. But who?", "The jackpot gets better when it's shared."],
+"Still Walking":["Still Walking", "A family, a summer day and everything left unsaid.", "An ordinary day in the kitchen will stay with you."],
+"Our Little Sister":["Our Little Sister", "Three sisters take in the younger sister they never knew.", "One more chair at the table, and the house feels complete."],
+"Sweet Bean":["Sweet Bean", "An old woman brings a perfect recipe to a tiny sweet shop.", "You'll learn patience from a master."],
+"Whale Rider":["Whale Rider", "Told she can't lead, Maori girl Pai proves herself.", "You'll stop waiting your turn and step forward."],
+"Muriel'in Düğünü":["Muriel's Wedding", "Muriel loves ABBA, dreams big and escapes her small town.", "Once you stop copying others, your life becomes a song."],
+"We Are the Best!":["We Are the Best!", "Stockholm, 1982. Three girls start a punk band without knowing how to play.", "You'll begin before you feel ready."],
+"Whisper of the Heart":["Whisper of the Heart", "Shizuku follows a name she keeps seeing on library cards.", "Your first draft will be flawed, and that's lovely."],
+"Be Kind Rewind":["Be Kind Rewind", "Two friends reshoot the erased films of a video shop themselves.", "While fixing something broken, you'll make something better."],
+"Linda Linda Linda":["Linda Linda Linda", "A Korean student becomes a Japanese band's singer in three days.", "Your voice will be heard where you barely know the language."],
+"Gloria":["Gloria", "A woman of 58 who won't leave the dance floor.", "The song will change and you'll keep dancing."],
+"The Station Agent":["The Station Agent", "Fin moves away to be alone. His neighbours won't let him.", "You'll want to be alone. Luckily, they won't allow it."],
+"Kikujiro":["Kikujiro", "A boy looks for his mother with the least responsible adult alive.", "You'll remember the companion, not the destination."],
+"C'mon C'mon":["C'mon C'mon", "Radio journalist Johnny travels with his nephew, listening to kids.", "A child's question will tell you a lot."],
+"The Farewell":["The Farewell", "From New York to China, a family gathering that hides a big secret.", "Everyone in your family knows something. They're quiet out of love."],
+"One Cut of the Dead":["One Cut of the Dead", "A cheap zombie film shoot. Hang on for half an hour, then enjoy.", "Everything that made no sense at first will click at the end."],
+"Coherence":["Coherence", "A dinner party gets strange on the night a comet passes.", "At a table you think you know, you'll be very surprised."]
+};
+const FALEN=[
+[["In your cup I see two birds side by side, one facing you.", "There's half a heart at the bottom of your cup. The other half is on its way."], ["A chat that went silent long ago will start again.", "Someone is listening to you more closely than you think."], ["An evening walk will last three hours longer than planned.", "At a crowded table, you'll talk to only one person."], ["The thing you avoid naming will get its name.", "You'll send someone a song, and the reply won't take long."], ["On a cold evening, a single message will warm you up.", "Someone's scarf will stay with you. You won't rush to return it."]],
+[["In your cup I see a plane with its wings wide open.", "There's a long road along the edge, and it ends at the sea."], ["Your phone will ring about a document or approval you've been waiting for.", "You'll take a real step towards that place you always look at on the map."], ["You'll overpack and end up living in one thin jacket.", "On a foreign street, you'll feel strangely at home."], ["You'll make your first joke in a new language, and they'll laugh.", "News from far away will speed up your plans."], ["In the first weeks of the year you'll open a map and never close it.", "You'll finish and send an application while it snows."]],
+[["In your cup there's a mountain with a tiny flag on top.", "I see a horse in the middle, and you're holding the reins."], ["A plan you say yes to at the last minute will be the best of the year.", "A ticket you kept postponing gets booked, in the middle of the night."], ["You'll take a wrong turn and it'll be the right place.", "You'll laugh a lot somewhere with no signal."], ["You'll do the thing you feared and say: was that it?", "You'll have a story nobody believes when you tell it."], ["The day you swear you're staying in, your best story begins.", "A sudden trip shows up in the first month. Pack thick socks."]],
+[["In your cup there's a staircase, and the last step is shining.", "I see a key. It's been at the bottom of your bag for ages."], ["An email you think is nothing will open a big door.", "One sentence you say in a meeting will be remembered."], ["You'll say no to someone, and they'll respect you more.", "Your name will be praised in a room you're not in."], ["You'll ask for what your work is worth, and your voice won't shake.", "A job nobody could finish will be finished by you."], ["In the first weeks you'll finally send that email.", "While tidying your desk, you'll find a good idea you forgot."]],
+[["In your cup there's a tied purse, and the string is coming loose.", "I see a fish near the edge. The old readers call that good fortune."], ["A forgotten debt or an old effort will come back to you.", "A small idea will earn money for the first time."], ["You'll skip an unnecessary purchase at the last second. Good call.", "Someone you know will give you a very useful name."], ["You'll buy yourself that thing you've wanted, with a clear conscience.", "One evening you'll look at your account and smile."], ["You'll find cash in an old coat pocket. Take it as a sign.", "You'll start the year with small savings you can't bear to touch."]],
+[["The bottom of your cup is all white. Your mind is clearing.", "I see a still lake with a single leaf on it."], ["You'll mute a notification and never miss it.", "One morning you'll wake up rested, before the alarm."], ["A day when you do nothing will be the best day of the year.", "Something you've worried about will simply slip your mind."], ["You'll have a small routine of your own and share it with no one.", "Someone will say you seem so calm, and it'll surprise you too."], ["One Sunday under a blanket will keep you going all week.", "Snow outside, tea in hand, nothing on your mind."]],
+[["In your cup there's a crown, a little crooked but not falling.", "I see a lion that has just woken up."], ["You'll take a compliment with a simple thank you.", "You'll walk in alone and sit at the best table."], ["You'll wear the thing you never dared to, and people will ask about it.", "Someone who underestimated you will come for your opinion."], ["You'll look in the mirror and say: yes, this is it.", "A comment that used to hurt won't even cross your mind."], ["You'll enter the year with a small change everyone notices.", "One cold morning you'll look in the mirror and say: I'm ready."]],
+[["In your cup there's a feather, and its tip is still wet with ink.", "I see a small spark, growing to the right."], ["You'll be glad you wrote down that late night idea.", "Something you left half done will call you back."], ["A total stranger will write to say they love what you made.", "Your best work will come out of a boring afternoon."], ["You'll say it's finished, and it really will be.", "There's a project with someone who speaks your language."], ["On one long night, a blank page finally fills up.", "The first idea will land with the first snow."]],
+[["In your cup there's an open door, and you're standing in it.", "I see a sun, half above the horizon."], ["While clearing out your closet, you'll let go of something else.", "You'll finally say the sentence you've been holding back."], ["You'll look at an old photo and say: I've come so far.", "I see a new address, a new haircut or a new number."], ["You'll thank a door you were once sad to see close.", "Something you try for the first time will become a habit."], ["In the first days you'll tear up one list and write a new one.", "You'll empty a drawer, and make room in yourself too."]],
+[["In your cup there's a round table with one extra chair pulled up.", "I see two hands. One has been reaching out for a while."], ["You'll talk to someone you drifted from as if no time had passed.", "Someone new will be your confidant by the third meeting."], ["The plan your group chat has discussed for months will really happen.", "There's a night when you laugh until it hurts. The photo will be blurry."], ["On a hard day, someone will turn up at your door with food.", "You'll be the first to hear a friend's good news."], ["A house party will go on until morning. Nobody will find their coat.", "Someone is waiting for you in the cold, holding two coffees."]],
+[["In your cup there's a house with all its lights on.", "I see a deep rooted tree with a new branch."], ["You'll hear a family story nobody has told you before.", "A subject nobody talks about at home will end sweetly."], ["I see a long evening with everyone at the same table.", "You'll try an old recipe again, and this time it'll work."], ["You'll notice you're just like your mum or dad, and laugh.", "You'll call someone family who isn't related to you."], ["In a crowded kitchen everyone will talk at once, and you'll smile.", "You'll call a relative you haven't called in ages. It'll do you good."]],
+[["In your cup there's a star, right in the middle, not hiding at all.", "The shape keeps changing. Even the cup isn't sure."], ["An invitation will come from a place you never expected.", "A meeting you call a coincidence won't be one."], ["Your plan will change completely, and nobody will miss the old one.", "While looking for something you lost, you'll find something else."], ["You'll say a sentence you wouldn't have believed last year.", "Turns out everyone already knew your secret."], ["In the first month, your door or phone will ring at an odd hour.", "An ordinary Tuesday won't end like one."]]
+];
+const WEN=["Love", "A new country", "Adventure", "Career", "Money", "Peace", "Confidence", "Creativity", "A fresh start", "Friendship", "Family", "A surprise"],BADEN=[["Groundhog Day", "You'll live the same day again and again. Want to rewatch 2026?"], ["Final Destination", "You'll spend the year suspicious of every staircase and every truck."], ["Requiem for a Dream", "A great film, just not as your first. Put a couple of films in between."], ["Home Alone", "You'll plan a holiday and they'll forget you at home."]];
+const AYEN=["January","February","March","April","May","June","July","August","September","October","November","December"],HARFEN="ABCDEFGHIJKLMNOPRSTUVWY";
+const UI={tr:{"doc": "Yılın ilk filmi", "h1": "2027'den ne istiyorsun?", "sub": "2027'de izlediğin ilk film, yılının temasını belirliyor. Dikkatli seç.", "tip": "Bir dilek seç, istersen ikincisini ekle.", "show": "Filmimi göster", "luck": "Kararsızım, kadere bırak", "save": "Biletimi indir", "saving": "Biletin basılıyor", "next": "Başka film", "less": "Az bilinen", "w1": "Dileğin: ", "w2": "Dileklerin: ", "fal": "2027 falın", "p1": "İlk yarı", "p2": "İkinci yarı", "ay": "Şanslı ayın", "harf": "Uğurlu harfin", "sure": "Film süresi", "dk": " dk", "mw1": "Dileğim: ", "mw2": "Dileklerim: ", "mfal": "2027 falım", "may": "Şanslı ayım", "mharf": "Uğurlu harfim", "sign": "2027'nin ilk filmi", "ask": "Seninki ne çıktı?", "hint": "Buton çalışmazsa görsele basılı tutup kaydet.", "share": "Paylaş", "dl": "İndir", "close": "Kapat", "bad": "2027'ye sakın bunlarla başlama", "note": "Fallar eğlence için, filmler gerçekten iyi.", "theory": "Teorinin sahibi:", "by": "Filmleri seçen:", "err": "Görsel hazırlanamadı, ekran görüntüsü alabilirsin.", "file": "2027-biletim.png"},
+en:{"doc": "First film of the year", "h1": "What do you want from 2027?", "sub": "The first film you watch in 2027 sets the theme of your year. Choose wisely.", "tip": "Pick a wish, and add a second one if you like.", "show": "Show my film", "luck": "I can't decide, leave it to fate", "save": "Download my ticket", "saving": "Printing your ticket", "next": "Another film", "less": "Hidden gem", "w1": "Your wish: ", "w2": "Your wishes: ", "fal": "Your 2027 fortune", "p1": "First half", "p2": "Second half", "ay": "Lucky month", "harf": "Lucky letter", "sure": "Running time", "dk": " min", "mw1": "My wish: ", "mw2": "My wishes: ", "mfal": "My 2027 fortune", "may": "Lucky month", "mharf": "Lucky letter", "sign": "My first film of 2027", "ask": "What did you get?", "hint": "If the button doesn't work, press and hold the image to save it.", "share": "Share", "dl": "Download", "close": "Close", "bad": "Never start 2027 with these", "note": "The fortunes are for fun. The films really are good.", "theory": "Theory by:", "by": "Films picked by:", "err": "The image couldn't be made. You can take a screenshot.", "file": "my-2027-ticket.png"}};
+let L="tr";
+const M=k=>UI[L][k],dilek=i=>L==="en"?WEN[i]:W[i][0];
+// filmi seçili dile çevirir
+const cevir=f=>{const e=L==="en"&&EN[f[0]];return e?[e[0],f[1],f[2],f[3],e[1],e[2],f[6]]:f};
 const $=i=>document.getElementById(i),h=window.claude?.hot;
 let s={p:[0],f:0},fresh=true; // fresh: ilk dokunuş hazır örneğin yerine geçer
 const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-$("wishes").innerHTML=W.map((w,i)=>`<button data-i="${i}">${ico(w[1])}${w[0]}</button>`).join("");
-$("bad").innerHTML=BAD.map(b=>`<li><b>${b[0]}</b>${b[1]}</li>`).join("");
+const dil=l=>{
+  L=l;document.documentElement.lang=l;document.title=M("doc");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=M(e.dataset.t));
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  $("wishes").innerHTML=W.map((w,i)=>`<button data-i="${i}">${ico(w[1])}${dilek(i)}</button>`).join("");
+  $("bad").innerHTML=(l==="en"?BADEN:BAD).map(b=>`<li><b>${b[0]}</b>${b[1]}</li>`).join("");
+};
+// #en linki, kayıtlı seçim, sonra tarayıcı; Türkiye'deki İngilizce telefonlar Türkçe açılır
+const ilkDil=()=>{
+  if(/^#(tr|en)$/.test(location.hash))return location.hash.slice(1);
+  try{const k=localStorage.getItem("dil");if(UI[k])return k}catch{}
+  let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}
+  return z==="Europe/Istanbul"||(navigator.languages||[navigator.language||""]).some(x=>/^tr/i.test(x))?"tr":"en";
+};
+dil(ilkDil());
+document.querySelector(".dil").onclick=e=>{const l=e.target.dataset.l;if(!l||l===L)return;try{localStorage.setItem("dil",l)}catch{}dil(l);draw()};
 // her film: [ad, yıl, yönetmen, dakika, neden, kehanet, uyduğu dilekler (ilki ana dileği)]
 // ek filmler, aynı düzende
 const MORE=[
@@ -277,18 +444,17 @@ const list=()=>{
   for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}
   return o;
 };
-const names=()=>s.p.map(i=>W[i][0]).join(" + ");
+const names=()=>s.p.map(dilek).join(" + ");
 const draw=go=>{
-  const l=list(),film=l[s.f%l.length],[t,y,d,m,why,say,tags]=film;
-  const x=fal(t,s.p);
-  $("next").hidden=l.length<2;$("next").textContent=`Başka film (${s.f%l.length+1}/${l.length})`;
+  const l=list(),film=l[s.f%l.length],[t,y,d,m,why,say,tags]=cevir(film);
+  const x=fal(film[0],s.p);
+  $("next").hidden=l.length<2;$("next").textContent=`${M("next")} (${s.f%l.length+1}/${l.length})`;
   document.querySelectorAll("#wishes button").forEach((b,i)=>b.setAttribute("aria-pressed",s.p.includes(i)));
-  $("ticket").innerHTML=`<div class="tk${go?" go":""}"><div class="top"><div><small>${s.p.length>1?"Dileklerin":"Dileğin"}: ${names()}</small><h2>${t}</h2></div>${ico(W[s.p.includes(tags[0])?tags[0]:s.p[0]][1])}</div>
-  <div class="mid"><p class="meta">${y}, ${d}${GIZLI.has(film)?' <span class="az">Az bilinen</span>':""}</p><p>${why}</p><div class="fal"><h3>2027 falın</h3><p>${x.sembol} ${say}</p>
+  $("ticket").innerHTML=`<div class="tk${go?" go":""}"><div class="top"><div><small>${M(s.p.length>1?"w2":"w1")}${names()}</small><h2>${t}</h2></div>${ico(W[s.p.includes(tags[0])?tags[0]:s.p[0]][1])}</div>
+  <div class="mid"><p class="meta">${y}, ${d}${GIZLI.has(film)?' <span class="az">'+M("less")+"</span>":""}</p><p>${why}</p><div class="fal"><h3>${M("fal")}</h3><p>${x.sembol} ${say}</p>
   <dl>${x.donem.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join("")}</dl></div></div>
   <div class="cut"><i></i></div>
-  <div class="end"><span>Şanslı ayın<b>${x.ay}</b></span><span>Uğurlu harfin<b>${x.harf}</b></span><span>Film süresi<b>${m} dk</b></span></div></div>`;
-  $("copy").textContent="Biletimi kopyala";
+  <div class="end"><span>${M("ay")}<b>${x.ay}</b></span><span>${M("harf")}<b>${x.harf}</b></span><span>${M("sure")}<b>${m}${M("dk")}</b></span></div></div>`;
 };
 const go=()=>{if(innerWidth<860)$("ticket").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 $("wishes").onclick=e=>{
@@ -301,11 +467,69 @@ $("wishes").onclick=e=>{
 $("show").onclick=go;
 $("luck").onclick=()=>{let i;do i=Math.floor(Math.random()*W.length);while(s.p.includes(i));fresh=true;s={p:[i],f:0};s.f=Math.floor(Math.random()*list().length);draw(true);go()};
 $("next").onclick=()=>{s.f=(s.f+1)%list().length;draw(true)};
-$("copy").onclick=async()=>{
-  const l=list(),f=l[s.f%l.length],x=fal(f[0],s.p);
-  try{await navigator.clipboard.writeText(`2027'den dileğim: ${names()}\nYılın ilk filmi: ${f[0]} (${f[1]})\n2027 falım: ${x.sembol} ${f[5]}\n${x.donem.map(d=>d.join(": ")).join("\n")}\nŞanslı ayım: ${x.ay}, uğurlu harfim: ${x.harf}`);$("copy").textContent="Kopyalandı"}
-  catch{$("copy").textContent="Ekran görüntüsü al"}
+// story görseli, 1080x1920
+const gorsel=async()=>{
+  const l=list(),film=l[s.f%l.length],[t,y,d,m,,say,tags]=cevir(film),x=fal(film[0],s.p);
+  const harf="ABCçğıöşüÇĞİÖŞÜâéáō";
+  await Promise.all(["400 60px Anton",'500 30px "DM Sans"','700 30px "DM Sans"'].map(f=>document.fonts.load(f,harf))).catch(()=>{});
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1920;
+  const c=cv.getContext("2d"),P="#ffc9d6",K="#fff7f3",I="#3a0410",A="Anton, Impact, sans-serif",D='"DM Sans", sans-serif';
+  const kutu=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+  const yaz=(s,x,y,f,r,al="left")=>{c.font=f;c.fillStyle=r;c.textAlign=al;c.textBaseline="alphabetic";c.fillText(s,x,y)};
+  const satir=(s,w,f)=>{c.font=f;const o=[];let a="";for(const k of s.split(" ")){const b=a?a+" "+k:k;if(a&&c.measureText(b).width>w){o.push(a);a=k}else a=b}o.push(a);return o};
+  // perde
+  for(let i=0;i<1080;i+=108){const g=c.createLinearGradient(i,0,i+108,0);[[0,"#8d0a22"],[.36,"#c4122f"],[.55,"#d5213f"],[.86,"#a80e28"],[1,"#8d0a22"]].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(i,0,109,1920)}
+  // tabela
+  kutu(150,222,780,160,26,"#5c0616");kutu(150,208,780,160,26,I);kutu(178,236,724,104,12,K);
+  c.fillStyle=P;for(let i=0;i<27;i++)for(const q of[222,354]){c.beginPath();c.arc(170+i*28.46,q,6,0,7);c.fill()}
+  for(let i=1;i<5;i++)for(const q of[164,916]){c.beginPath();c.arc(q,222+i*26.4,6,0,7);c.fill()}
+  yaz(M("sign"),540,314,"400 72px "+A,I,"center");
+  const sv=ico(W[s.p.includes(tags[0])?tags[0]:s.p[0]][1]).replace('class="i"',`xmlns="http://www.w3.org/2000/svg" width="400" height="400" fill="none" stroke="${P}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"`);
+  const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src="data:image/svg+xml,"+encodeURIComponent(sv)});
+  // bilet: önce ölçer, sığmazsa küçültür, sonra çizer
+  const X=80,G=920,bilet=(k,Y,ciz)=>{
+    const p=46,z=n=>Math.round(n*k),fT="400 "+z(88)+"px "+A,fB="400 "+z(46)+"px "+A,fM="500 "+z(33)+"px "+D,fK="700 "+z(33)+"px "+D,lh=z(45);
+    const T=satir(t,G-p*2-230,fT),dl=satir(M(s.p.length>1?"mw2":"mw1")+names(),G-p*2-230,"500 "+z(32)+"px "+D);
+    const ust=Math.max(p*2+dl.length*z(42)+T.length*z(102)+z(6),270);
+    const w=G-p*2-20,b=[[M("mfal"),fB,x.sembol+" "+say],...x.donem.map(q=>[q[0],fK,q[1]])].map(q=>[q[0],q[1],satir(q[2],w,fM)]);
+    const fh=z(34)*2+b.reduce((a,q,i)=>a+(i?z(44):z(58))+q[2].length*lh,0)+(b.length-1)*z(18);
+    const orta=z(78)+fh,alt=z(186),H=ust+orta+34+alt;
+    if(!ciz)return H;
+    kutu(X,Y+20,G,H,34,"#5c0616");kutu(X,Y,G,H,34,K);
+    c.fillStyle=I;c.beginPath();c.roundRect(X,Y,G,ust,[34,34,0,0]);c.fill();
+    let q=Y+p+z(28);for(const a of dl){yaz(a,X+p,q,"500 "+z(32)+"px "+D,"#fff");q+=z(42)}
+    q+=z(56);for(const a of T){yaz(a,X+p,q,fT,"#fff");q+=z(102)}
+    c.drawImage(im,X+G-p-200,Y+ust/2-100,200,200);
+    yaz(satir(y+", "+d,G-p*2,fM)[0],X+p,Y+ust+z(52),fM,I);
+    q=Y+ust+z(78);kutu(X+p-20,q,G-p*2+40,fh,22,P);q+=z(34);
+    b.forEach((a,i)=>{if(i)q+=z(18);yaz(a[0],X+p+10,q+(i?z(30):z(42)),a[1],I);q+=i?z(44):z(58);for(const e of a[2]){yaz(e,X+p+10,q+z(32),fM,I);q+=lh}});
+    q+=34;c.strokeStyle="rgba(58,4,16,.4)";c.lineWidth=5;c.lineCap="round";c.setLineDash([1,15]);c.beginPath();c.moveTo(X+34,q);c.lineTo(X+G-34,q);c.stroke();c.setLineDash([]);
+    c.fillStyle="#a80e28";c.beginPath();c.arc(X,q,26,-1.571,1.571);c.fill();c.beginPath();c.arc(X+G,q,26,1.571,4.713);c.fill();
+    [[M("may"),x.ay,X+p,"left"],[M("mharf"),x.harf,X+G/2,"center"],[M("sure"),m+M("dk"),X+G-p,"right"]].forEach(a=>{yaz(a[0],a[2],q+z(62),"500 "+z(28)+"px "+D,I,a[3]);yaz(a[1],a[2],q+z(126),"400 "+z(54)+"px "+A,I,a[3])});
+  };
+  const yer=1130;let k=1.12;while(k>.6&&bilet(k,0)>yer)k-=.02;
+  bilet(k,430+Math.max(0,(yer-bilet(k,0))/2),true);
+  yaz(M("ask"),540,1652,"400 54px "+A,"#fff","center");
+  yaz(evde?"@talyalogs":(location.host+location.pathname).replace(/^www\.|\/(index\.html)?$/g,"")+"  |  @talyalogs",540,1704,"500 30px "+D,P,"center");
+  return cv;
 };
+// indirme claude.ai içinde kapalı, kendi sitesinde açık
+const evde=!!window.claude||!/^http/.test(location.protocol);
+let dosya=null;
+$("save").onclick=async()=>{
+  const b=$("save");b.disabled=true;b.textContent=M("saving");
+  try{
+    const cv=await gorsel(),blob=await new Promise(r=>cv.toBlob(r,"image/png")),url=cv.toDataURL("image/png");
+    dosya=typeof File==="function"?new File([blob],M("file"),{type:"image/png"}):null;
+    $("img").src=url;$("dl").href=url;$("dl").download=M("file");$("dl").hidden=evde;
+    let ok=false;try{ok=!evde&&!!dosya&&navigator.canShare?.({files:[dosya]})}catch{}
+    $("share").hidden=!ok;$("dlg").showModal();
+  }catch{$("tip").textContent=M("err")}
+  b.disabled=false;b.textContent=M("save");
+};
+$("share").onclick=()=>navigator.share({files:[dosya]}).catch(()=>{});
+$("close").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
 h?.snapshot?.(()=>s);
 const start=d=>{if(Array.isArray(d?.p)&&d.p.length&&d.p.every(i=>W[i])){s={p:d.p.slice(0,2),f:d.f|0};fresh=false}draw()};
 h?.ready?h.ready(start):start(h?.data);
