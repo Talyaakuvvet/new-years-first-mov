@@ -52,6 +52,7 @@ main{background:var(--pink);color:var(--ink);padding-block:clamp(24px,4vw,48px) 
 .two{display:grid;gap:28px;align-items:start}
 #wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #wishes button{background:var(--paper);color:var(--ink);border:0;border-radius:12px;min-height:88px;padding:10px 4px;font-weight:700;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:transform .15s}
+#wishes button:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;min-height:60px;gap:10px}
 #wishes button:hover{transform:translateY(-2px)}
 #wishes button[aria-pressed=true]{background:var(--red);color:#fff}
 svg.i{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -127,7 +128,7 @@ const W=[
  ["Amélie",2001,"Jean-Pierre Jeunet",122,"Herkesin hayatını düzeltip kendi aşkından kaçan bir kız.","Bu yıl ilk adımı sen atacaksın. Saklanmak yok.",[0,6,7,11]],
  ["Harry Sally ile Tanışınca",1989,"Rob Reiner",96,"Arkadaş kalabilir miyiz sorusunun en güzel cevabı.","Aradığın kişi zaten rehberinde kayıtlı olabilir.",[0,9]]]],
 ["Yeni bir ülke",'<path d="M3 13l18-9-6 17-4-7z"/><path d="M11 14l10-10"/>',[
- ["Brooklyn",2015,"John Crowley",112,"İrlanda'dan New York'a taşınan Eilis, iki ev arasında kalıyor.","Bavul açılacak. Önce özleyecek, sonra alışacaksın.",[1,0,3,8,10]],
+ ["Brooklyn",2015,"John Crowley",112,"İrlanda'dan New York'a taşınan Eilis, iki ev arasında kalıyor.","Bavul açılacak. Önce özleyecek, sonra alışacaksın.",[1,0,3,8,10,12]],
  ["Bir Konuşabilse",2003,"Sofia Coppola",102,"Tokyo'da kaybolmuş iki insan birbirini buluyor.","Dilini bilmediğin bir şehirde kendini anlayacaksın.",[1,5,9]],
  ["Paddington",2014,"Paul King",95,"Peru'dan Londra'ya gelen kibar bir ayı ve yeni ailesi.","Nereye gidersen git, sana kapısını açan biri çıkacak.",[1,2,9,10]],
  ["Toskana Güneşi Altında",2003,"Audrey Wells",113,"Tatilde gördüğü eski bir villayı satın alıp orada kalan Frances.","Bir anlık karar, yepyeni bir ev. Pişman olmayacaksın.",[1,0,5,6,8,9,11]]]],
@@ -137,7 +138,7 @@ const W=[
  ["Büyük Budapeşte Oteli",2014,"Wes Anderson",99,"Çalıntı bir tablo, bir otel ve bitmeyen bir kovalamaca.","Kaosun ortasında bile şık kalacaksın.",[2,3,4,9,11]]]],
 ["Kariyer",'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',[
  ["Şeytan Marka Giyer",2006,"David Frankel",109,"Zor bir patron, hızlı bir yükseliş ve önemli bir soru.","Yükseleceksin ama neye hayır diyeceğini de öğreneceksin.",[3,6,8]],
- ["Gizli Sayılar",2016,"Theodore Melfi",127,"NASA'yı uzaya taşıyan üç kadının gerçek hikâyesi.","Emeğin bu yıl görünür olacak. İsmin yazılacak.",[3,6,9]],
+ ["Gizli Sayılar",2016,"Theodore Melfi",127,"NASA'yı uzaya taşıyan üç kadının gerçek hikâyesi.","Emeğin bu yıl görünür olacak. İsmin yazılacak.",[3,6,9,12]],
  ["Stajyer",2015,"Nancy Meyers",121,"70 yaşında staja başlayan Ben ve yoğun patronu Jules.","Yeni başlayan olmaktan utanmadığın bir yıl.",[3,8,9]]]],
 ["Para",'<circle cx="12" cy="12" r="9"/><path d="M10 7v7c0 3 5 2.500 5.500-1M8 12l6-3"/>',[
  ["Ocean's Eleven",2001,"Steven Soderbergh",117,"On bir kişi, üç kumarhane, kusursuz bir plan.","Doğru ekiple büyük iş. Yasal olanından lütfen.",[4,2,9,11]],
@@ -149,7 +150,7 @@ const W=[
  ["Komşum Totoro",1988,"Hayao Miyazaki",86,"İki kız kardeş, bir orman ve kocaman yumuşak bir dost.","İçin yumuşayacak. Bol uyku görünüyor.",[5,2,10,11]],
  ["Paterson",2016,"Jim Jarmusch",118,"Otobüs süren, şiir yazan, acele etmeyen biri.","Sıradan günlerin en sevdiğin günler olacak.",[5,0,3,7]]]],
 ["Özgüven",'<path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/>',[
- ["Bu Nasıl Sarışın",2001,"Robert Luketic",96,"Elle Woods'u küçümseyen herkes yanılıyor.","Seni küçümseyenler yıl sonunda tebrik edecek.",[6,0,3,8,9]],
+ ["Bu Nasıl Sarışın",2001,"Robert Luketic",96,"Elle Woods'u küçümseyen herkes yanılıyor.","Seni küçümseyenler yıl sonunda tebrik edecek.",[6,0,3,8,9,12]],
  ["Küçük Kadınlar",2019,"Greta Gerwig",135,"Jo March kendi hikâyesini kendi yazmak istiyor.","Kendi hikâyenin haklarını kimseye devretmiyorsun.",[6,0,3,4,7,10]],
  ["Barbie",2023,"Greta Gerwig",114,"Kusursuz olmayı bırakıp insan olmayı seçmek.","Mükemmel değil gerçek olduğun bir yıl.",[6,2,8,11]]]],
 ["Yaratıcılık",'<path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500-.8-1.700.5-3 2-3H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/>',[
@@ -171,7 +172,8 @@ const W=[
 ["Sürpriz",'<path d="M12 2l2.500 7H22l-6 4.500 2.300 7.500-6.300-4.500L5.700 21 8 13.500 2 9h7.500z"/>',[
  ["Her Şey Her Yerde Aynı Anda",2022,"Daniel Kwan, Daniel Scheinert",139,"Çamaşırhane, vergi dairesi ve sonsuz evren.","Her şey üst üste gelecek ama sonunda güleceksin.",[11,0,1,2,10]],
  ["Bıçaklar Çekildi",2019,"Rian Johnson",130,"Herkesin sakladığı bir şey olan bir aile.","Dedikodu bol. Kazağın güzel, vicdanın rahat.",[11,4,6,10]],
- ["Mamma Mia!",2008,"Phyllida Lloyd",108,"Bir ada, bir düğün, üç baba adayı ve ABBA.","Yaz planların tamamen değişecek. İyi ki.",[11,0,9,10]]]]
+ ["Mamma Mia!",2008,"Phyllida Lloyd",108,"Bir ada, bir düğün, üç baba adayı ve ABBA.","Yaz planların tamamen değişecek. İyi ki.",[11,0,9,10]]]],
+["Akademik başarı","<path d=\"M12 4L1.5 9.5 12 15l10.5-5.5zM6 12v5c0 1.500 3 3 6 3s6-1.500 6-3v-5M22 10v6\"/>",[]]
 ];
 const BAD=[
 ["Bugün Aslında Dündü","Aynı günü tekrar tekrar yaşarsın. 2026'yı baştan izlemek ister misin?"],
@@ -192,7 +194,8 @@ const FAL=[
 [["Fincanında açık bir kapı var, eşiğinde sen duruyorsun.", "Bir güneş görüyorum, yarısı ufkun üstünde."], ["Dolabını boşaltırken aslında başka bir şeyi bırakacaksın.", "Uzun zamandır dilinde olan cümleyi nihayet söyleyeceksin."], ["Eski bir fotoğrafa bakıp ne çok yol geldim diyeceksin.", "Yeni bir adres, yeni bir saç ya da yeni bir numara görünüyor."], ["Kapandığına üzüldüğün bir kapıya bu kez teşekkür edeceksin.", "İlk kez yaptığın bir şey alışkanlığın olacak."], ["Yılın ilk günlerinde bir listeyi yırtıp yenisini yazacaksın.", "Bir çekmeceyi boşaltacaksın, içinde yer açılacak."]],
 [["Fincanında yuvarlak bir masa var, bir sandalye daha çekilmiş.", "İki el görüyorum, biri uzun zamandır uzanmış bekliyor."], ["Arayı açtığın biriyle hiç ara vermemiş gibi konuşacaksın.", "Yeni tanıştığın biri üçüncü buluşmada sırdaşın olacak."], ["Grupta aylardır konuşulan o plan gerçekten yapılacak.", "Karnın ağrıyana kadar güleceğin bir gece var, fotoğrafı bulanık çıkacak."], ["Zor bir gününde kapına yemekle gelen biri olacak.", "Bir arkadaşının güzel haberini ilk sen duyacaksın."], ["Bir ev buluşması sabaha kadar sürecek, kimse montunu bulamayacak.", "Soğukta seni bekleyen biri var, elinde iki kahveyle."]],
 [["Fincanında bir ev var, bütün ışıkları yanıyor.", "Kökü derin bir ağaç görüyorum, yeni bir dal vermiş."], ["Büyüklerinden daha önce hiç duymadığın bir hikâye dinleyeceksin.", "Evde uzun süredir konuşulmayan bir konu tatlıya bağlanacak."], ["Herkesin aynı sofraya oturduğu uzun bir akşam görünüyor.", "Eski bir tarif yeniden denenecek ve bu kez tutacak."], ["Annene ya da babana benzediğini fark edip güleceksin.", "Kan bağın olmayan birine ailem diyeceksin."], ["Kalabalık bir mutfakta herkes aynı anda konuşacak, sen gülümseyeceksin.", "Uzun süredir aramadığın bir akrabanı arayacaksın, iyi gelecek."]],
-[["Fincanında bir yıldız var, tam ortada, saklanmaya hiç niyeti yok.", "Şekil sürekli değişiyor, fincan bile emin değil."], ["Hiç beklemediğin bir yerden bir davet gelecek.", "Tesadüf sandığın bir karşılaşma tesadüf olmayacak."], ["Planın tamamen değişecek ve kimse eskisini özlemeyecek.", "Kaybettiğin bir şeyi ararken bambaşka bir şey bulacaksın."], ["Geçen yıl duysan inanmayacağın bir cümle kuracaksın.", "Sakladığın bir şeyi herkes zaten biliyormuş."], ["Yılın ilk ayında kapın ya da telefonun beklenmedik bir saatte çalacak.", "Sıradan bir salı günü hiç sıradan bitmeyecek."]]
+[["Fincanında bir yıldız var, tam ortada, saklanmaya hiç niyeti yok.", "Şekil sürekli değişiyor, fincan bile emin değil."], ["Hiç beklemediğin bir yerden bir davet gelecek.", "Tesadüf sandığın bir karşılaşma tesadüf olmayacak."], ["Planın tamamen değişecek ve kimse eskisini özlemeyecek.", "Kaybettiğin bir şeyi ararken bambaşka bir şey bulacaksın."], ["Geçen yıl duysan inanmayacağın bir cümle kuracaksın.", "Sakladığın bir şeyi herkes zaten biliyormuş."], ["Yılın ilk ayında kapın ya da telefonun beklenmedik bir saatte çalacak.", "Sıradan bir salı günü hiç sıradan bitmeyecek."]],
+[["Fincanında açık bir kitap var, sayfaları kendi kendine dönüyor.", "Bir baykuş görüyorum, gözü tam sana bakıyor."], ["Haftalardır anlamadığın konu bir gecede yerine oturacak.", "Birinin tuttuğu notlar tam zamanında eline geçecek."], ["Kalemi bıraktığın an omuzlarından bir yük kalkacak.", "Bir ekranın karşısında nefesini tutacaksın, yanında seni seven biri olacak."], ["Yeni bir defterin ilk sayfasına özenle tarih atacaksın.", "Birine bir konu anlatırken ne kadar çok şey bildiğini fark edeceksin."], ["Masa lambası, sıcak bir çay ve ilk kez tutan bir çalışma programı görünüyor.", "Yılın ilk aylarında ertelemeyi bırakıp en zor konudan başlayacaksın."]]
 ];
 const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],HARF="ABCDEFGHIİKLMNOÖPRSŞTUÜVYZ";
 // aynı film ve dilek hep aynı falı verir
@@ -313,7 +316,21 @@ const EN={
 "C'mon C'mon":["C'mon C'mon", "Radio journalist Johnny travels with his nephew, listening to kids.", "A child's question will tell you a lot."],
 "The Farewell":["The Farewell", "From New York to China, a family gathering that hides a big secret.", "Everyone in your family knows something. They're quiet out of love."],
 "One Cut of the Dead":["One Cut of the Dead", "A cheap zombie film shoot. Hang on for half an hour, then enjoy.", "Everything that made no sense at first will click at the end."],
-"Coherence":["Coherence", "A dinner party gets strange on the night a comet passes.", "At a table you think you know, you'll be very surprised."]
+"Coherence":["Coherence", "A dinner party gets strange on the night a comet passes.", "At a table you think you know, you'll be very surprised."],
+"Good Will Hunting":["Good Will Hunting", "A young janitor at MIT solves the problem nobody else could.", "You'll stop doubting your mind. That was never the problem."],
+"Canavarlar Üniversitesi":["Monsters University", "Mike and Sulley's college years, back when they were rivals.", "Not your grades but your team will carry you forward."],
+"Ekim Düşü":["October Sky", "A high school boy in a mining town is determined to build rockets.", "The first tries will explode. Then you'll really take off."],
+"Matilda":["Matilda", "A tiny genius who lives in the library and a terrifying headmistress.", "A teacher who gets you will appear, and everything changes."],
+"Queen of Katwe":["Queen of Katwe", "Phiona sells corn in Uganda and becomes a chess champion.", "You're starting to see a few moves ahead."],
+"Rüzgârı Dizginleyen Çocuk":["The Boy Who Harnessed the Wind", "With one library book, William builds his village a windmill.", "A single page you read will turn out to be the one you need."],
+"Yerdeki Yıldızlar":["Like Stars on Earth", "Ishaan struggles at school until one teacher truly sees him.", "You don't have to learn like everyone else. You're finding your way."],
+"Mona Lisa Gülüşü":["Mona Lisa Smile", "An art history teacher who wants her students to think, not memorise.", "Something you once memorised will finally make sense."],
+"Akeelah and the Bee":["Akeelah and the Bee", "Akeelah, eleven, trains for a national spelling contest.", "The whole neighbourhood is behind you. You're not studying alone."],
+"Stand and Deliver":["Stand and Deliver", "A teacher brings calculus to a class nobody believes in.", "The subject you fear most will be the one you're proudest of."],
+"Starter for 10":["Starter for 10", "First year at university, a quiz team and some confused hearts.", "You don't need every answer. Just press the buzzer at the right time."],
+"Educating Rita":["Educating Rita", "Rita, a hairdresser in her twenties, goes to university.", "Where you think you're late is exactly where you start on time."],
+"Bad Genius":["Bad Genius", "Proof that an exam film can be as tense as a heist film.", "The shortcut will look tempting. Your own mind is enough."],
+"İspanyol Pansiyonu":["The Spanish Apartment", "An exchange year in Barcelona and flatmates from all over Europe.", "An application form will lead you to a home you never expected."]
 };
 const FALEN=[
 [["In your cup I see two birds side by side, one facing you.", "There's half a heart at the bottom of your cup. The other half is on its way."], ["A chat that went silent long ago will start again.", "Someone is listening to you more closely than you think."], ["An evening walk will last three hours longer than planned.", "At a crowded table, you'll talk to only one person."], ["The thing you avoid naming will get its name.", "You'll send someone a song, and the reply won't take long."], ["On a cold evening, a single message will warm you up.", "Someone's scarf will stay with you. You won't rush to return it."]],
@@ -327,9 +344,10 @@ const FALEN=[
 [["In your cup there's an open door, and you're standing in it.", "I see a sun, half above the horizon."], ["While clearing out your closet, you'll let go of something else.", "You'll finally say the sentence you've been holding back."], ["You'll look at an old photo and say: I've come so far.", "I see a new address, a new haircut or a new number."], ["You'll thank a door you were once sad to see close.", "Something you try for the first time will become a habit."], ["In the first days you'll tear up one list and write a new one.", "You'll empty a drawer, and make room in yourself too."]],
 [["In your cup there's a round table with one extra chair pulled up.", "I see two hands. One has been reaching out for a while."], ["You'll talk to someone you drifted from as if no time had passed.", "Someone new will be your confidant by the third meeting."], ["The plan your group chat has discussed for months will really happen.", "There's a night when you laugh until it hurts. The photo will be blurry."], ["On a hard day, someone will turn up at your door with food.", "You'll be the first to hear a friend's good news."], ["A house party will go on until morning. Nobody will find their coat.", "Someone is waiting for you in the cold, holding two coffees."]],
 [["In your cup there's a house with all its lights on.", "I see a deep rooted tree with a new branch."], ["You'll hear a family story nobody has told you before.", "A subject nobody talks about at home will end sweetly."], ["I see a long evening with everyone at the same table.", "You'll try an old recipe again, and this time it'll work."], ["You'll notice you're just like your mum or dad, and laugh.", "You'll call someone family who isn't related to you."], ["In a crowded kitchen everyone will talk at once, and you'll smile.", "You'll call a relative you haven't called in ages. It'll do you good."]],
-[["In your cup there's a star, right in the middle, not hiding at all.", "The shape keeps changing. Even the cup isn't sure."], ["An invitation will come from a place you never expected.", "A meeting you call a coincidence won't be one."], ["Your plan will change completely, and nobody will miss the old one.", "While looking for something you lost, you'll find something else."], ["You'll say a sentence you wouldn't have believed last year.", "Turns out everyone already knew your secret."], ["In the first month, your door or phone will ring at an odd hour.", "An ordinary Tuesday won't end like one."]]
+[["In your cup there's a star, right in the middle, not hiding at all.", "The shape keeps changing. Even the cup isn't sure."], ["An invitation will come from a place you never expected.", "A meeting you call a coincidence won't be one."], ["Your plan will change completely, and nobody will miss the old one.", "While looking for something you lost, you'll find something else."], ["You'll say a sentence you wouldn't have believed last year.", "Turns out everyone already knew your secret."], ["In the first month, your door or phone will ring at an odd hour.", "An ordinary Tuesday won't end like one."]],
+[["In your cup there's an open book, its pages turning by themselves.", "I see an owl, looking straight at you."], ["A topic you've struggled with for weeks will click overnight.", "Someone's notes will reach you right on time."], ["The moment you put the pen down, a weight will leave your shoulders.", "You'll hold your breath in front of a screen, with someone who loves you beside you."], ["You'll carefully write the date on the first page of a new notebook.", "While explaining something to a friend, you'll see how much you know."], ["I see a desk lamp, hot tea and a study plan that finally works.", "Early in the year you'll stop postponing and start with the hardest topic."]]
 ];
-const WEN=["Love", "A new country", "Adventure", "Career", "Money", "Peace", "Confidence", "Creativity", "A fresh start", "Friendship", "Family", "A surprise"],BADEN=[["Groundhog Day", "You'll live the same day again and again. Want to rewatch 2026?"], ["Final Destination", "You'll spend the year suspicious of every staircase and every truck."], ["Requiem for a Dream", "A great film, just not as your first. Put a couple of films in between."], ["Home Alone", "You'll plan a holiday and they'll forget you at home."]];
+const WEN=["Love", "A new country", "Adventure", "Career", "Money", "Peace", "Confidence", "Creativity", "A fresh start", "Friendship", "Family", "A surprise","Study success"],BADEN=[["Groundhog Day", "You'll live the same day again and again. Want to rewatch 2026?"], ["Final Destination", "You'll spend the year suspicious of every staircase and every truck."], ["Requiem for a Dream", "A great film, just not as your first. Put a couple of films in between."], ["Home Alone", "You'll plan a holiday and they'll forget you at home."]];
 const AYEN=["January","February","March","April","May","June","July","August","September","October","November","December"],HARFEN="ABCDEFGHIJKLMNOPRSTUVWY";
 const UI={tr:{"doc": "Yılın ilk filmi", "h1": "2027'den ne istiyorsun?", "sub": "2027'de izlediğin ilk film, yılının temasını belirliyor. Dikkatli seç.", "tip": "Bir dilek seç, istersen ikincisini ekle.", "show": "Filmimi göster", "luck": "Kararsızım, kadere bırak", "save": "Biletimi indir", "saving": "Biletin basılıyor", "next": "Başka film", "less": "Az bilinen", "w1": "Dileğin: ", "w2": "Dileklerin: ", "fal": "2027 falın", "p1": "İlk yarı", "p2": "İkinci yarı", "ay": "Şanslı ayın", "harf": "Uğurlu harfin", "sure": "Film süresi", "dk": " dk", "mw1": "Dileğim: ", "mw2": "Dileklerim: ", "mfal": "2027 falım", "may": "Şanslı ayım", "mharf": "Uğurlu harfim", "sign": "2027'nin ilk filmi", "ask": "Seninki ne çıktı?", "hint": "Buton çalışmazsa görsele basılı tutup kaydet.", "share": "Paylaş", "dl": "İndir", "close": "Kapat", "bad": "2027'ye sakın bunlarla başlama", "note": "Fallar eğlence için, filmler gerçekten iyi.", "theory": "Teorinin sahibi:", "by": "Filmleri seçen:", "err": "Görsel hazırlanamadı, ekran görüntüsü alabilirsin.", "file": "2027-biletim.png"},
 en:{"doc": "First film of the year", "h1": "What do you want from 2027?", "sub": "The first film you watch in 2027 sets the theme of your year. Choose wisely.", "tip": "Pick a wish, and add a second one if you like.", "show": "Show my film", "luck": "I can't decide, leave it to fate", "save": "Download my ticket", "saving": "Printing your ticket", "next": "Another film", "less": "Hidden gem", "w1": "Your wish: ", "w2": "Your wishes: ", "fal": "Your 2027 fortune", "p1": "First half", "p2": "Second half", "ay": "Lucky month", "harf": "Lucky letter", "sure": "Running time", "dk": " min", "mw1": "My wish: ", "mw2": "My wishes: ", "mfal": "My 2027 fortune", "may": "Lucky month", "mharf": "Lucky letter", "sign": "My first film of 2027", "ask": "What did you get?", "hint": "If the button doesn't work, press and hold the image to save it.", "share": "Share", "dl": "Download", "close": "Close", "bad": "Never start 2027 with these", "note": "The fortunes are for fun. The films really are good.", "theory": "Theory by:", "by": "Films picked by:", "err": "The image couldn't be made. You can take a screenshot.", "file": "my-2027-ticket.png"}};
@@ -376,7 +394,7 @@ const MORE=[
 ["Logan Lucky", 2017, "Steven Soderbergh", 118, "Şanssız bir aile, bir yarış pisti ve büyük bir soygun planı.", "Ailenin şansı bu yıl dönüyor.", [4, 2, 10]],
 ["Küçük Orman", 2018, "Yim Soon-rye", 103, "Şehirden köyüne dönüp dört mevsim kendine yemek yapan Hye-won.", "Kendine iyi bakmayı öğreniyorsun. Tencereden başla.", [5, 8, 9, 10]],
 ["The Straight Story", 1999, "David Lynch", 112, "Kardeşiyle barışmak için çim biçme makinesiyle yola çıkan Alvin.", "Yavaş gideceksin ama varacaksın.", [5, 2, 10]],
-["Columbus", 2017, "Kogonada", 104, "Mimarisiyle ünlü bir kasabada iki yabancının uzun yürüyüşleri.", "Uzun yürüyüşler, iyi sohbetler, sakin bir kafa.", [5, 7, 9]],
+["Columbus", 2017, "Kogonada", 104, "Mimarisiyle ünlü bir kasabada iki yabancının uzun yürüyüşleri.", "Uzun yürüyüşler, iyi sohbetler, sakin bir kafa.", [5, 7, 9,12]],
 ["Hairspray", 2007, "Adam Shankman", 117, "Dans etmek isteyen Tracy, televizyonun kurallarını değiştiriyor.", "Sahne senin. Yer açmalarını bekleme.", [6, 7, 9]],
 ["Acemi Prenses", 2001, "Garry Marshall", 115, "Mia bir sabah prenses olduğunu öğreniyor.", "Senin bile bilmediğin bir unvan geliyor.", [6, 10, 11]],
 ["Mulan", 1998, "Tony Bancroft, Barry Cook", 88, "Ailesi için zırhı giyip herkesi şaşırtan bir kahraman.", "Yapamaz dedikleri şeyi yapacaksın.", [6, 2, 10]],
@@ -387,14 +405,22 @@ const MORE=[
 ["We Bought a Zoo", 2011, "Cameron Crowe", 124, "Bir baba çocuklarıyla hayvanat bahçesi olan bir eve taşınıyor.", "Yirmi saniyelik bir cesaret yılı değiştirecek.", [8, 2, 10]],
 ["Begin Again", 2013, "John Carney", 104, "Kalbi kırık bir söz yazarı New York sokaklarında albüm kaydediyor.", "Kötü biten bir şeyden güzel bir şey üreteceksin.", [8, 3, 7, 9]],
 ["Yüzük Kardeşliği", 2001, "Peter Jackson", 178, "Dokuz yol arkadaşı ve tek bir yüzük.", "Yol uzun ama yanında doğru insanlar var.", [9, 2]],
-["Harry Potter ve Felsefe Taşı", 2001, "Chris Columbus", 152, "Merdiven altından Hogwarts'a uzanan bir mektup.", "Beklediğin mektup bu yıl geliyor.", [9, 2, 8, 11]],
+["Harry Potter ve Felsefe Taşı", 2001, "Chris Columbus", 152, "Merdiven altından Hogwarts'a uzanan bir mektup.", "Beklediğin mektup bu yıl geliyor.", [9, 2, 8, 11,12]],
 ["Nedimeler", 2011, "Paul Feig", 125, "En yakın arkadaşının düğünü ve kontrolden çıkan her şey.", "Bir düğün var. Olaylı ama çok güleceksiniz.", [9, 8, 11]],
 ["İnanılmaz Aile", 2004, "Brad Bird", 115, "Emekli süper kahramanlar ve hiç normal olmayan çocukları.", "Ailenin gizli gücü ortaya çıkıyor.", [10, 2, 6]],
 ["CODA", 2021, "Sian Heder", 111, "Sağır bir ailenin işiten tek üyesi şarkı söylemek istiyor.", "Hayalini söyleyeceksin ve seni anlayacaklar.", [10, 6, 7]],
 ["Enkanto: Sihirli Dünya", 2021, "Jared Bush, Byron Howard", 102, "Herkesin sihirli olduğu ailede sihri olmayan tek kişi.", "Aileyi bir arada tutan sensin. Bu yıl fark edecekler.", [10, 6, 11]],
 ["Truman Show", 1998, "Peter Weir", 103, "Bütün hayatı bir televizyon programı olan adam kapıyı buluyor.", "Alıştığın dünyanın dışında bir kapı var.", [11, 2, 8]],
 ["Geleceğe Dönüş", 1985, "Robert Zemeckis", 116, "Bir DeLorean, bir profesör ve 1955'te geçen bir hafta.", "Zamanlaman bu yıl şaşırtıcı derecede iyi.", [11, 2, 9, 10]],
-["Ruhların Kaçışı", 2001, "Hayao Miyazaki", 125, "Ruhların hamamında çalışmak zorunda kalan küçük Chihiro.", "Garip bir yere düşecek, oradan güçlenerek çıkacaksın.", [11, 2, 3, 6]]
+["Ruhların Kaçışı", 2001, "Hayao Miyazaki", 125, "Ruhların hamamında çalışmak zorunda kalan küçük Chihiro.", "Garip bir yere düşecek, oradan güçlenerek çıkacaksın.", [11, 2, 3, 6]],
+["Good Will Hunting", 1997, "Gus Van Sant", 126, "MIT'de temizlik yapan bir genç, kimsenin çözemediği soruyu çözüyor.", "Aklından şüphe etmeyi bırakacaksın. Sorun zekân değilmiş.", [12, 6, 8, 9]],
+["Canavarlar Üniversitesi", 2013, "Dan Scanlon", 104, "Mike ve Sulley'nin rakip oldukları üniversite yılları.", "Ders notun değil, yanındaki ekip seni ileri taşıyacak.", [12, 2, 9, 11]],
+["Ekim Düşü", 1999, "Joe Johnston", 108, "Madenci kasabasında roket yapmayı kafaya koyan bir lise öğrencisi.", "İlk denemeler patlayacak, sonra öyle bir yükseleceksin ki.", [12, 2, 6, 10]],
+["Matilda", 1996, "Danny DeVito", 98, "Kütüphaneyi evi sayan küçük bir dahi ve korkunç bir müdire.", "Seni anlayan bir hoca çıkacak ve her şey değişecek.", [12, 6, 10, 11]],
+["Queen of Katwe", 2016, "Mira Nair", 124, "Uganda'da mısır satan Phiona satrançta ustalaşıyor.", "Birkaç hamle sonrasını görmeye başlıyorsun.", [12, 4, 6, 10]],
+["Rüzgârı Dizginleyen Çocuk", 2019, "Chiwetel Ejiofor", 113, "Kütüphanede bulduğu bir kitapla köyüne rüzgâr değirmeni yapan William.", "Bir kitapta okuduğun tek sayfa işini görecek.", [12, 4, 7, 10]],
+["Yerdeki Yıldızlar", 2007, "Aamir Khan", 165, "Derslerde zorlanan Ishaan'ı gerçekten gören bir öğretmen.", "Herkesle aynı şekilde öğrenmen gerekmiyor. Kendi yolunu buluyorsun.", [12, 5, 7, 10]],
+["Mona Lisa Gülüşü", 2003, "Mike Newell", 117, "Öğrencilerine ezberi değil düşünmeyi öğreten bir sanat tarihi hocası.", "Ezberlediğin bir şeyi ilk kez gerçekten anlayacaksın.", [12, 3, 6, 7]]
 ];
 // az bilinenler, aynı düzende
 const AZ=[
@@ -425,16 +451,22 @@ const AZ=[
 ["Whale Rider", 2002, "Niki Caro", 101, "Lider olamazsın denen Maori kızı Pai, kendini kanıtlıyor.", "Sıranı beklemekten vazgeçip öne çıkacaksın.", [6, 2, 10]],
 ["Muriel'in Düğünü", 1994, "P.J. Hogan", 106, "ABBA dinleyip hayal kuran Muriel küçük kasabasından kaçıyor.", "Başkası gibi olmayı bırakınca hayatın bir şarkı olacak.", [6, 8, 9, 11]],
 ["We Are the Best!", 2013, "Lukas Moodysson", 102, "1982, Stockholm. Çalmayı bilmeden punk grubu kuran üç kız.", "Hazır olmayı beklemeden başlayacaksın.", [6, 7, 9]],
-["Whisper of the Heart", 1995, "Yoshifumi Kondō", 111, "Kütüphane kartlarındaki bir ismin peşine düşen Shizuku.", "İlk taslağın kusurlu olacak ve bu çok güzel.", [7, 0, 5, 6]],
+["Whisper of the Heart", 1995, "Yoshifumi Kondō", 111, "Kütüphane kartlarındaki bir ismin peşine düşen Shizuku.", "İlk taslağın kusurlu olacak ve bu çok güzel.", [7, 0, 5, 6,12]],
 ["Be Kind Rewind", 2008, "Michel Gondry", 102, "Silinen kasetlerin yerine filmleri kendileri çeken iki arkadaş.", "Bozulan bir şeyi tamir ederken daha iyisini yapacaksın.", [7, 4, 9, 11]],
-["Linda Linda Linda", 2005, "Nobuhiro Yamashita", 114, "Koreli bir öğrenci, üç günde Japon bir gruba solist oluyor.", "Dilini tam bilmediğin yerde sesin duyulacak.", [7, 1, 6, 9]],
+["Linda Linda Linda", 2005, "Nobuhiro Yamashita", 114, "Koreli bir öğrenci, üç günde Japon bir gruba solist oluyor.", "Dilini tam bilmediğin yerde sesin duyulacak.", [7, 1, 6, 9,12]],
 ["Gloria", 2013, "Sebastián Lelio", 110, "Elli sekiz yaşında, dans pistinden inmeyen bir kadın.", "Şarkı değişecek, sen dans etmeye devam edeceksin.", [8, 0, 6]],
 ["The Station Agent", 2003, "Tom McCarthy", 89, "Yalnız kalmak için taşınan Fin'i iki komşusu rahat bırakmıyor.", "Yalnız kalmak isteyeceksin, iyi ki izin vermeyecekler.", [8, 5, 9]],
 ["Kikujiro", 1999, "Takeshi Kitano", 121, "Annesini arayan bir çocuk ve ona eşlik eden en sorumsuz yetişkin.", "Yolun sonu değil, yol arkadaşın hatırda kalacak.", [9, 2, 10, 11]],
 ["C'mon C'mon", 2021, "Mike Mills", 109, "Radyocu Johnny, yeğeniyle şehir şehir çocukları dinliyor.", "Bir çocuğun sorusu sana çok şey anlatacak.", [10, 3, 5]],
 ["The Farewell", 2019, "Lulu Wang", 100, "New York'tan Çin'e, büyük bir sırrı saklayan bir aile buluşması.", "Ailende herkes bir şeyi biliyor. Sevgiden susuyorlar.", [10, 1, 11]],
 ["One Cut of the Dead", 2017, "Shinichiro Ueda", 96, "Ucuz bir zombi filmi çekimi. İlk yarım saat sabret, sonrası sürpriz.", "Başta anlamsız gelen her şey sonunda yerine oturacak.", [11, 3, 7, 10]],
-["Coherence", 2013, "James Ward Byrkit", 89, "Kuyruklu yıldızın geçtiği gece bir akşam yemeği tuhaflaşıyor.", "Tanıdığını sandığın bir masada çok şaşıracaksın.", [11, 9]]
+["Coherence", 2013, "James Ward Byrkit", 89, "Kuyruklu yıldızın geçtiği gece bir akşam yemeği tuhaflaşıyor.", "Tanıdığını sandığın bir masada çok şaşıracaksın.", [11, 9]],
+["Akeelah and the Bee", 2006, "Doug Atchison", 112, "On bir yaşındaki Akeelah ülke çapında bir heceleme yarışmasına hazırlanıyor.", "Mahallece arkandalar. Çalışırken yalnız değilsin.", [12, 6, 9, 10]],
+["Stand and Deliver", 1988, "Ramón Menéndez", 103, "Kimsenin inanmadığı bir sınıfa ileri matematik öğreten bir hoca.", "En korktuğun ders en gurur duyduğun ders olacak.", [12, 3, 6]],
+["Starter for 10", 2006, "Tom Vaughan", 92, "Üniversitenin ilk yılı, bir bilgi yarışması ve karışan kalpler.", "Her cevabı bilmen gerekmiyor, doğru anda butona basman yeter.", [12, 0, 9]],
+["Educating Rita", 1983, "Lewis Gilbert", 110, "Kuaför Rita, yirmili yaşlarında üniversiteye başlıyor.", "Geç kaldım dediğin yer tam zamanında başladığın yer çıkacak.", [12, 6, 8]],
+["Bad Genius", 2017, "Nattawut Poonpiriya", 130, "Bir sınav filmi nasıl soygun filmi kadar gerilimli olur, görün.", "Kısa yol cazip görünecek. Kendi aklın zaten yeter.", [12, 2, 4, 11]],
+["İspanyol Pansiyonu", 2002, "Cédric Klapisch", 122, "Barselona'da Erasmus, bir ev ve farklı ülkelerden ev arkadaşları.", "Bir başvuru formu seni hiç beklemediğin bir eve götürecek.", [12, 0, 1, 9]]
 ];
 const ALL=[...W.flatMap(w=>w[2]),...MORE,...AZ],GIZLI=new Set(AZ);
 // sıra her ziyarette karışır, sayaç hep 1'den başlar
